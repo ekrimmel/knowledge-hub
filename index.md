@@ -17,9 +17,9 @@ feature_row:
       url: /community
     - image_path: /assets/images/ri--node-tree.png
       alt: "A line drawing showing three rectangles connected by lines"
-      title: "Highlighted Resources"
+      title: "Focal Areas"
       excerpt: 
-      url: /highlighted-resources
+      url: /focal-areas
     - image_path: /assets/images/ri--info-card-line.png
       alt: "A line drawing of a card with the letter i on it"
       title: "Topics"

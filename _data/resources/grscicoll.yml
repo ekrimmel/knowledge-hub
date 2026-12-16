@@ -1,0 +1,12 @@
+doi: 
+title: Global Registry of Scientific Collections (GRSciColl)
+annotation: A worldwide catalogue of scientific collections maintained by GBIF and kept up to date by national editors and representatives of registered institutions. Any user can suggest updates, additions, or mergers of records for editors to review. Collection descriptors add tabular data to collection records, data following Latimer Core will be searchable, and descriptors can cover collections outside the scope of GBIF occurrence records, such as minerals.
+creators: GBIF
+publication_date: 
+access_url: https://scientific-collections.gbif.org/
+access_date: 2026-12-15
+last_modified_at: 2026-12-15
+resource_type: website
+license: 
+citation: 
+topics: [gbif, inventory]

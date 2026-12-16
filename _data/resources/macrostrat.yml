@@ -1,0 +1,12 @@
+doi: 
+title: Macrostrat
+annotation: Aggregates and distributes data about rock units, including lithologies, environments of formation, minerals, measurements, chronostratigraphic time intervals, and lithostratigraphic names and hierarchies, drawn from literature and government databases. Also maintains a compiled global geologic map and 36 digitized global and regional timescales. Primarily a data aggregator rather than an authoritative source; especially useful for rock units in the United States and for historic and synonymized unit names.
+creators: Department of Geoscience, University of Wisconsin Madison
+publication_date: 
+access_url: https://macrostrat.org
+access_date: 2026-12-15
+last_modified_at: 2026-12-15
+resource_type: website
+license: CC BY 4.0
+citation: 
+topics: [macrostrat, lithostratigraphy, chronostratigraphy]

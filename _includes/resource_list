@@ -1,5 +1,5 @@
 {%- assign topics = include.topics | default: '' | split: '|' -%}
-{%- assign kinds = include.kinds | default: 'explanation|highlighted resource|how to guide|reference guide|tutorial' | split: '|' -%}
+{%- assign kinds = include.kinds | default: 'explanation|focal area|how to guide|reference guide|tutorial' | split: '|' -%}
 {%- assign max_items = include.max_items | default: 10 -%}
 
 {%- assign found = false -%}

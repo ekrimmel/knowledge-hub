@@ -1,6 +1,6 @@
 doi: 
-title: Darwin Core Quick Reference Guide
-annotation: This guide is intended to be an easy-to-read reference of the currently recommended terms maintained as part of the Darwin Core standard. It provides examples and comments to help users understand each term.
+title: Darwin Core (DwC) Quick Reference Guide
+annotation: This guide is intended to be an easy-to-read reference of the currently recommended terms maintained as part of the Darwin Core standard. It provides examples and comments to help users understand each term. Darwin Core is a data standard widely used by the biodiversity collections community, including for fossil specimens. It is primarily based on taxa and their occurrence in nature as documented by observations, specimens, samples, and related information. The standard is maintained by TDWG and actively evolving. Biodiversity aggregators such as GBIF use DwC to facilitate data mobilization.
 creators: 
 publication_date: 
 access_url: https://dwc.tdwg.org/terms/
@@ -9,4 +9,4 @@ last_modified_at: 2025-10-08
 resource_type: website
 license: 
 citation: 
-topics: [darwin core]
+topics: [data standard]

@@ -1,0 +1,12 @@
+doi: 
+title: Latimer Core (LtC) Quick Reference Guide
+annotation: This guide is intended to be an easy-to-read reference of the currently recommended terms maintained as part of the Latimer Core standard. It provides examples and comments to help users understand each term. Latimer Core is a data standard for describing collections, designed to support the representation and discovery of groups of items. Its classes and properties describe these groups in enough detail to inform deeper discovery of the resources they contain, at any scale from a single collection to an entire institution. Newly ratified and not yet widely implemented; most collection management systems are not yet designed to handle its data structure.
+creators: Latimer Core Maintenance Group, Biodiversity Information Standards (TDWG)
+publication_date: 
+access_url: https://ltc.tdwg.org/quick-reference/
+access_date: 2026-12-15
+last_modified_at: 2026-12-15
+resource_type: website
+license: CC BY 4.0
+citation: 
+topics: [inventory, data standard]

@@ -41,7 +41,7 @@ collections:
   community:
     output: True
     sort_by: nav_order
-  "highlighted-resources":
+  "focal-areas":
     output: True
     sort_by: nav_order
   explanations:
@@ -90,11 +90,11 @@ defaults:
         expanded: [how-to-guides]
   - scope:
       path: ""
-      type: highlighted-resources
+      type: focal-areas
     values:
-      section: Highlighted Resources
+      section: Focal Areas
       sidebar:
-        expanded: [highlighted-resources]
+        expanded: [focal-areas]
   - scope:
       path: ""
       type: tutorials
