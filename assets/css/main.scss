@@ -62,6 +62,30 @@ h2.archive__item-title { text-align: center; }
 div.archive__item-teaser img { width: 30%;  padding: 0; box-shadow: none !important; margin: 10% 35% 0 35%; }
 div.archive__item-excerpt { margin: 0 5%; }
 
+// Taxonomic resource cards
+.resource-card__badges { margin: 0.5em 0; }
+.resource-card__badge { display: inline-block; font-size: 0.8em; padding: 0.1em 0.7em; margin: 0 0.4em 0.4em 0; border-radius: 4px; background-color: #f2f3f3; color: #414548; }
+.resource-card__badge--fossil { background-color: #eeedfe; color: #3c3489; }
+.resource-card__badge--modern { background-color: #e1f5ee; color: #085041; }
+.resource-card__badge--status { background-color: #faeeda; color: #633806; }
+.resource-card__details { margin: 0.5em 0 0.75em; border-top: 1px solid #e2e4e5; padding-top: 0.5em; }
+.resource-card__details summary { cursor: pointer; font-size: 0.9em; color: #414548; }
+.resource-card__details dl { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: 0.3em 1em; font-size: 0.85em; margin: 0.75em 0 0; }
+.resource-card__details dt { color: #6f777d; font-weight: normal; margin: 0; }
+.resource-card__details dd { margin: 0; }
+.resource-card__details code { font-size: 0.9em; word-break: break-all; }
+@media (max-width: 40em) { .resource-card__details dl { grid-template-columns: 1fr; } .resource-card__details dd { margin-bottom: 0.5em; } }
+
+// Taxonomic resource overview (focal-areas/taxonomy)
+.taxonomic-overview { overflow-x: auto; margin-bottom: 2em; }
+.taxonomic-overview table { font-size: 0.8em; display: table; width: 100%; }
+.taxonomic-overview th { white-space: nowrap; }
+.taxonomic-overview td { vertical-align: top; }
+.taxonomic-overview .resource-card__badge { margin-bottom: 0.2em; }
+.taxonomic-overview__card { scroll-margin-top: 4em; }
+.taxonomic-overview__section { margin-bottom: 1.5em; }
+.taxonomic-overview__section > summary { cursor: pointer; font-weight: bold; margin-bottom: 0.75em; }
+
 // Left navigation bar
 ul.collapsible li::after {
     content: "";

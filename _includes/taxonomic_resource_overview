@@ -1,0 +1,43 @@
+{%- comment -%}
+Lists every resource with resource_type "taxonomic resource": a comparison table,
+then the full resource cards, each in its own collapsible section (open by
+default). Usage:
+{% include taxonomic_resource_overview %}
+{% include taxonomic_resource_overview cards=false %}
+{% include taxonomic_resource_overview table_open=false cards_open=false %}
+{%- endcomment -%}
+{%- assign _tro_keys = "" | split: "" -%}
+{%- for _tro_r in site.data["resources-updated"] -%}
+{%- if _tro_r[1].resource_type == "taxonomic resource" -%}
+{%- assign _tro_entry = _tro_r[1].title | downcase | append: "|" | append: _tro_r[0] -%}
+{%- assign _tro_keys = _tro_keys | push: _tro_entry -%}
+{%- endif -%}
+{%- endfor -%}
+{%- assign _tro_keys = _tro_keys | sort -%}
+<details class="taxonomic-overview__section"{% unless include.table_open == false %} open{% endunless %}><summary>Comparison table</summary>
+<div class="taxonomic-overview"><table>
+<thead><tr><th>Resource</th><th>Fossil / modern</th><th>Coverage</th><th>Role</th><th>Authoritative for</th><th>Access</th></tr></thead>
+<tbody>
+{%- for _tro_entry in _tro_keys -%}
+{%- assign _tro_key = _tro_entry | split: "|" | last -%}
+{%- assign r = site.data["resources-updated"][_tro_key] -%}
+<tr>
+<td><a href="#{{ _tro_key }}">{{ r.title }}</a></td>
+<td>{% for x in r.datasetScope %}<span class="resource-card__badge resource-card__badge--{{ x }}">{% include vocab_label vocab='dataset-scope' term=x %}</span>{% endfor %}</td>
+<td>{% for x in r.taxonomicCoverage %}{% include vocab_label vocab='taxonomic-coverage' term=x %}{% unless forloop.last %}, {% endunless %}{% endfor %}</td>
+<td>{% for x in r.sourceCategory %}{% include vocab_label vocab='source-category' term=x %}{% unless forloop.last %}, {% endunless %}{% endfor %}</td>
+<td>{% for x in r.authoritativeFor %}{% include vocab_label vocab='authoritative-for' term=x %}{% unless forloop.last %}, {% endunless %}{% endfor %}</td>
+<td>{% for d in r.distributions %}{% if d.accessPoint != "" %}<a href="{{ d.accessPoint }}">{% include vocab_label vocab='distribution-format' term=d.format %}</a>{% else %}{% include vocab_label vocab='distribution-format' term=d.format %}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</td>
+</tr>
+{%- endfor -%}
+</tbody></table></div>
+</details>
+{%- unless include.cards == false -%}
+<details class="taxonomic-overview__section"{% unless include.cards_open == false %} open{% endunless %}><summary>Resource cards</summary>
+{%- for _tro_entry in _tro_keys -%}
+{%- assign _tro_key = _tro_entry | split: "|" | last -%}
+{%- assign _tro_file = _tro_key | append: ".yml" -%}
+<div id="{{ _tro_key }}" class="taxonomic-overview__card">{% include resource_card filename=_tro_file %}</div>
+{%- endfor -%}
+</details>
+{%- endunless -%}

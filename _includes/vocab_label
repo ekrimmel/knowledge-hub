@@ -1,0 +1,12 @@
+{%- comment -%}
+Outputs the display label for a controlled vocabulary term, or the term itself
+if the vocabulary has no match. Usage:
+{% include vocab_label vocab='source-category' term='nomenclator' %}
+{%- endcomment -%}
+{%- assign _vl_label = include.term -%}
+{%- for _vl_t in site.data.vocabularies[include.vocab] -%}
+{%- assign _vl_term = _vl_t.term | append: '' -%}
+{%- assign _vl_want = include.term | append: '' -%}
+{%- if _vl_term == _vl_want -%}{%- assign _vl_label = _vl_t.label -%}{%- break -%}{%- endif -%}
+{%- endfor -%}
+{{- _vl_label -}}
