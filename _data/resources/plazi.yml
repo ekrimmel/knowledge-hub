@@ -19,8 +19,8 @@ idResolver: "http://treatment.plazi.org/id/{id}"
 persistentIDs: "yes"
 taxonomicCoverage: ["all"]
 knownGaps: "Coverage follows the journals Plazi processes, mostly recent zoological and botanical literature. Older literature and paleontology journals are sparse."
-sourceCategory: ["nomenclator"]
-authoritativeFor: ["nomenclature"]
+sourceCategory: ["aggregator"]
+authoritativeFor: ["identifiers"]
 externalIDs:
   wikidata: ""
   globalNames: 194

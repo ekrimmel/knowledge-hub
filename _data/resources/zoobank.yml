@@ -20,7 +20,7 @@ persistentIDs: "yes"
 taxonomicCoverage: ["Animalia"]
 knownGaps: "Complete only for electronic publications since 2012, when registration became mandatory. Coverage of older names is partial. Whether ZooBank is a source for the Catalogue of Life eXtended Release is unverified."
 sourceCategory: ["nomenclator"]
-authoritativeFor: ["nomenclature"]
+authoritativeFor: ["nomenclature", "identifiers"]
 externalIDs:
   wikidata: ""
   globalNames: 132

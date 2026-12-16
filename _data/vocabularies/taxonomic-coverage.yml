@@ -1,10 +1,9 @@
-# Controlled vocabulary for taxonomicCoverage in taxonomic resource data files.
+# Controlled vocabulary for taxonomicCoverage tag in taxonomic resource data files
 # taxonID is the Wikidata item for the taxon, so the knowledge graph can link to
-# taxa rather than strings. Status: draft, 2026-12-14. taxonIDs resolved from
-# Wikidata taxon names (P225); "all" and "algae" have none.
+# taxa rather than strings
 
 - term: all
-  label: All groups
+  label: all groups
   taxonID: ""
 - term: Animalia
   label: Animals

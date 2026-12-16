@@ -1,5 +1,4 @@
-# Controlled vocabulary for accessibility in taxonomic resource data files.
-# Values from the GEO OSE Ecosystem Map Data Model. Status: draft, 2026-12-14.
+# Controlled vocabulary for accessibility tag in taxonomic resource data files
 
 - term: public
   label: Public

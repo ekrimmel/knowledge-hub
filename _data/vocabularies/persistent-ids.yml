@@ -1,12 +1,11 @@
-# Controlled vocabulary for persistentIDs in taxonomic resource data files.
-# Status: draft, 2026-12-14.
+# Controlled vocabulary for persistentIDs tag in taxonomic resource data files
 
 - term: "yes"
-  label: Persistent
-  definition: Identifiers are stable and are not reused or reassigned.
+  label: persistent
+  definition: Identifiers are stable and are not reused or reassigned. Designed for reuse by other systems, and for long-term access to the resource's data.
 - term: partial
-  label: Partly persistent
+  label: partly persistent
   definition: Some identifiers are stable, but others can change, for example between releases.
 - term: "no"
-  label: Not persistent
+  label: not persistent
   definition: Identifiers can change or are not intended for reuse.

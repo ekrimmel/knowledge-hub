@@ -1,28 +1,68 @@
-# Controlled vocabulary for distributions.format in resource data files.
+# Controlled vocabulary for distributions.format tag in resource data files
 # formatType groups formats for the ecosystem map; it is looked up here, not
-# entered in data files. Status: draft, 2026-12-14.
+# entered directly in data files
+#
+# The remaining fields record the mapping to DCAT 3
+# (https://www.w3.org/TR/vocab-dcat-3/) for a harvester to apply:
+#   dcatClass      dcat:Distribution or dcat:DataService; blank for analog formats,
+#                  which are outside DCAT's scope
+#   urlProperty    the DCAT property the accessPoint URL maps to
+#   mediaType      IANA media type for dcat:mediaType, when one fixed type applies;
+#                  blank when it varies by resource
+#   packageFormat  IANA media type for dcat:packageFormat, for packaged files
+#   conformsTo     a standard the distribution conforms to (dcterms:conformsTo)
 
 - term: website
-  label: Website
+  label: website
   formatType: data portal
+  dcatClass: dcat:Distribution
+  urlProperty: dcat:accessURL
+  mediaType: text/html
+  packageFormat: ""
+  conformsTo: ""
   definition: A web interface for browsing or searching the resource.
 - term: API
   label: API
   formatType: data service
+  dcatClass: dcat:DataService
+  urlProperty: dcat:endpointURL
+  mediaType: ""
+  packageFormat: ""
+  conformsTo: ""
   definition: A web service that returns data in response to programmatic requests.
 - term: DwC-A
   label: Darwin Core Archive
   formatType: file
+  dcatClass: dcat:Distribution
+  urlProperty: dcat:accessURL
+  mediaType: ""
+  packageFormat: application/zip
+  conformsTo: https://dwc.tdwg.org/text/
   definition: A downloadable Darwin Core Archive of the resource's data.
 - term: data files
-  label: Data files
+  label: data files
   formatType: file
+  dcatClass: dcat:Distribution
+  urlProperty: dcat:accessURL
+  mediaType: ""
+  packageFormat: ""
+  conformsTo: ""
   definition: Other downloadable data files, such as CSV, TSV, JSON, or RDF dumps.
 - term: PDF
   label: PDF
   formatType: file
+  dcatClass: dcat:Distribution
+  urlProperty: dcat:accessURL
+  mediaType: application/pdf
+  packageFormat: ""
+  conformsTo: ""
   definition: Content published as PDF documents.
 - term: print publication
-  label: Print publication
+  label: print publication
   formatType: analog
+  dcatClass: ""
+  urlProperty: ""
+  mediaType: ""
+  packageFormat: ""
+  conformsTo: ""
   definition: Content published in print.

@@ -1,18 +1,15 @@
-# Controlled vocabulary for sourceCategory in taxonomic resource data files.
-# A resource can take more than one value. Status: draft, 2026-12-14.
+# Controlled vocabulary for sourceCategory tag in taxonomic resource data files
+# A resource can take more than one value
 
 - term: primary source
-  label: Primary source
-  definition: Presents original taxonomic work, such as revisions or monographs, rather than compiling the work of others.
-- term: original description
-  label: Original description
-  definition: Contains the publications in which names are first established, with their descriptions and type designations.
+  label: primary source
+  definition: Presents original taxonomic work, such as nomenclatural acts or taxonomic opinions, rather than compiling the work of others. Typically a publication, including revisions and monographs. Includes original descriptions in which names are first established.
 - term: nomenclator
-  label: Nomenclator
+  label: nomenclator
   definition: Registers names with their nomenclatural details, such as authorship, date, place of publication, and type, without necessarily taking a position on their taxonomic status.
 - term: curated authority
-  label: Curated authority
-  definition: Maintains expert, editorially reviewed opinions on accepted names, synonymy, and classification for a defined group.
+  label: curated authority
+  definition: Synthesizes primary sources into one expert, editorially reviewed opinion on accepted names, synonymy (or other status), and classification for a defined group. May be a database or a published work.
 - term: aggregator
-  label: Aggregator
-  definition: Compiles names and taxonomic opinions from other sources into one resource.
+  label: aggregator
+  definition: Compiles names and taxonomic opinions from other sources (e.g. primary sources, nomenclators, curated authorities) into one resource for broader coverage.

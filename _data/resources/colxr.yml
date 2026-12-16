@@ -12,7 +12,7 @@ topics: [taxonomy]
 datasetStatus: "active"
 accessibility: "public"
 datasetScope: ["fossil", "modern"]
-datasetIdentifiers: "COL name usage ID (short alphanumeric string, e.g., 4QHKG)"
+datasetIdentifiers: "COL name usage ID"
 idPattern: "https://www.catalogueoflife.org/data/taxon/{id}"
 idExample: "MT32P"
 idResolver: "https://www.catalogueoflife.org/data/taxon/{id}"
