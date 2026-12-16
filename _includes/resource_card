@@ -17,11 +17,12 @@
 {%- if taxonomic -%}
 <p class="resource-card__badges">
 {%- if resource.datasetStatus == "inactive" -%}<span class="resource-card__badge resource-card__badge--status">{% include vocab_label vocab='dataset-status' term='inactive' %}</span>{%- endif -%}
-{%- for x in resource.datasetScope -%}<span class="resource-card__badge resource-card__badge--{{ x }}">{% include vocab_label vocab='dataset-scope' term=x %}</span>{%- endfor -%}
 {%- for x in resource.sourceCategory -%}<span class="resource-card__badge">{% include vocab_label vocab='source-category' term=x %}</span>{%- endfor -%}
 {%- if resource.taxonomicCoverage.size > 0 -%}<span class="resource-card__badge">Coverage: {% for x in resource.taxonomicCoverage %}{% include vocab_label vocab='taxonomic-coverage' term=x %}{% unless forloop.last %}, {% endunless %}{% endfor %}</span>{%- endif -%}
 </p>
 <details class="resource-card__details"><summary>Details</summary><dl>
+{%- if resource.knownGaps != "" -%}<dt>Known gaps</dt><dd>{{ resource.knownGaps }}</dd>{%- endif -%}
+{%- if resource.datasetScope.size > 0 -%}<dt>Scope</dt><dd>{% for x in resource.datasetScope %}{% include vocab_label vocab='dataset-scope' term=x %}{% unless forloop.last %} and {% endunless %}{% endfor %}</dd>{%- endif -%}
 {%- if resource.authoritativeFor.size > 0 -%}<dt>Authoritative for</dt><dd>{% for x in resource.authoritativeFor %}{% include vocab_label vocab='authoritative-for' term=x %}{% unless forloop.last %}, {% endunless %}{% endfor %}</dd>{%- endif -%}
 {%- if resource.datasetIdentifiers != "" or resource.idPattern != "" -%}<dt>Identifiers</dt><dd>
 {%- if resource.datasetIdentifiers != "" -%}{{ resource.datasetIdentifiers }}{%- endif -%}
@@ -30,11 +31,11 @@
 {%- if resource.idExample != "" -%}<br>Example: <code>{{ resource.idExample }}</code>{%- endif -%}
 {%- if resource.idResolver != "" and resource.idResolver != resource.idPattern -%}<br>Resolver: <code>{{ resource.idResolver }}</code>{%- endif -%}
 </dd>{%- endif -%}
-{%- if resource.knownGaps != "" -%}<dt>Known gaps</dt><dd>{{ resource.knownGaps }}</dd>{%- endif -%}
 {%- if resource.distributions.size > 0 -%}<dt>Access</dt><dd>
 {%- for d in resource.distributions -%}{%- if d.accessPoint != "" -%}<a href="{{ d.accessPoint }}">{% include vocab_label vocab='distribution-format' term=d.format %}</a>{%- else -%}{% include vocab_label vocab='distribution-format' term=d.format %}{%- endif -%}{%- if d.notes != "" -%} — {{ d.notes }}{%- endif -%}{%- unless forloop.last -%}<br>{%- endunless -%}{%- endfor -%}
 {%- if resource.accessibility != "" and resource.accessibility != "public" -%}<br>{% include vocab_label vocab='accessibility' term=resource.accessibility %}{%- endif -%}
 </dd>{%- endif -%}
+{%- if resource.maintainers.size > 0 -%}<dt>Maintainers</dt><dd>{% for a in resource.maintainers %}{% assign ag = site.data.agents[a] %}{% if ag %}{% if ag.orcid %}<a href="{{ ag.orcid }}">{{ ag.name }}</a>{% else %}{{ ag.name }}{% endif %}{% else %}{{ a }}{% endif %}{% unless forloop.last %}; {% endunless %}{% endfor %}</dd>{%- endif -%}
 {%- if resource.publishedIn.size > 0 -%}<dt>Published in</dt><dd>{% for p in resource.publishedIn %}{% assign t = site.data["resources-updated"][p.resource] %}<a href="{{ p.url }}">{% if t %}{{ t.title }}{% else %}{{ p.resource }}{% endif %}</a>{% unless forloop.last %}; {% endunless %}{% endfor %}</dd>{%- endif -%}
 {%- if resource.partOf.size > 0 -%}<dt>Part of</dt><dd>{% for p in resource.partOf %}{% assign t = site.data["resources-updated"][p] %}{% if t %}<a href="{{ t.access_url }}">{{ t.title }}</a>{% else %}{{ p }}{% endif %}{% unless forloop.last %}; {% endunless %}{% endfor %}</dd>{%- endif -%}
 {%- if resource.aggregatedIn.size > 0 -%}<dt>Aggregated in</dt><dd>{% for p in resource.aggregatedIn %}{% assign t = site.data["resources-updated"][p] %}{% if t %}<a href="{{ t.access_url }}">{{ t.title }}</a>{% else %}{{ p }}{% endif %}{% unless forloop.last %}; {% endunless %}{% endfor %}</dd>{%- endif -%}
@@ -49,7 +50,6 @@
 {%- endcapture -%}
 {{- xrefs | split: '|' | join: ' · ' -}}
 </dd>{%- endif -%}
-{%- if resource.maintainers.size > 0 -%}<dt>Maintainers</dt><dd>{% for a in resource.maintainers %}{% assign ag = site.data.agents[a] %}{% if ag %}{% if ag.orcid %}<a href="{{ ag.orcid }}">{{ ag.name }}</a>{% else %}{{ ag.name }}{% endif %}{% else %}{{ a }}{% endif %}{% unless forloop.last %}; {% endunless %}{% endfor %}</dd>{%- endif -%}
 {%- if resource.primaryContact != "" -%}<dt>Contact</dt><dd>
 {%- if resource.primaryContact contains "@" -%}{%- assign em = resource.primaryContact | split: "@" -%}{%- assign em_user = em | first -%}{%- assign em_domain = em | last -%}{% include email.html user=em_user domain=em_domain %}{%- else -%}<a href="{{ resource.primaryContact }}">Contact page</a>{%- endif -%}
 </dd>{%- endif -%}
