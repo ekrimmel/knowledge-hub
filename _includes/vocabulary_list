@@ -1,0 +1,14 @@
+{%- comment -%}
+Renders a controlled vocabulary from _data/vocabularies as a bulleted list, each
+item a bold term followed by its definition, matching a Markdown list written as
+"- **term**: definition". Usage:
+{% include vocabulary_list vocab='source-category' %}
+{%- endcomment -%}
+{%- assign _vli_terms = site.data.vocabularies[include.vocab] -%}
+{%- if _vli_terms -%}
+<ul>
+{%- for _vli_t in _vli_terms -%}
+<li><strong>{{ _vli_t.label }}</strong>: {{ _vli_t.definition }}</li>
+{%- endfor -%}
+</ul>
+{%- endif -%}
