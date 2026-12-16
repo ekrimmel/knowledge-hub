@@ -1,0 +1,9 @@
+# Controlled vocabulary for datasetStatus in taxonomic resource data files.
+# Status: draft, 2026-12-14.
+
+- term: active
+  label: Active
+  definition: The resource is maintained and updated.
+- term: inactive
+  label: Inactive
+  definition: The resource is no longer maintained, though it may still be available.

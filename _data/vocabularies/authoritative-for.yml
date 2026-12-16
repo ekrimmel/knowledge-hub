@@ -1,0 +1,15 @@
+# Controlled vocabulary for authoritativeFor in taxonomic resource data files.
+# A resource can take more than one value. Status: draft, 2026-12-14.
+
+- term: nomenclature
+  label: Nomenclature
+  definition: Correct spelling, authorship, date, and place of publication of names.
+- term: status
+  label: Taxonomic status
+  definition: Whether a name is accepted, a synonym, or otherwise unaccepted, and which accepted name it points to.
+- term: classification
+  label: Classification
+  definition: The placement of taxa in a higher classification.
+- term: identifiers
+  label: Identifiers
+  definition: Persistent identifiers for names or taxa that other resources reuse.

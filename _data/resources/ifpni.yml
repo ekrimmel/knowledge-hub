@@ -1,11 +1,38 @@
-doi: 
+doi:
 title: International Fossil Plant Names Index (IFPNI)
-annotation: Literature-based record of the scientific names of all fossil plants, algae, fungi, allied prokaryotic forms, protists, and microproblematica. This resource aims to be comprehensive, but is also still actively growing and as such many taxonomic classifications are not captured yet.
-creators: 
-publication_date: 
-access_url: http://ifpni.org/index.htm
-access_date: 2025-07-09
-last_modified_at: 2025-07-09
-resource_type: website
-license: 
+annotation: Literature-based record of the scientific names of all fossil plants, algae, fungi, allied prokaryotic forms, protists, and microproblematica. This resource aims to be comprehensive, but is also still actively growing and as such many taxonomic classifications are not captured yet. Shares information with the Plant Fossil Names Registry (PFNR), the registration system for new fossil plant names.
+creators:
+publication_date:
+access_url: https://ifpni.org
+access_date:
+last_modified_at: 2026-10-26
+resource_type: taxonomic resource
+license:
 topics: [taxonomy]
+datasetStatus: "active"
+accessibility: "public"
+datasetScope: ["fossil", "modern"]
+datasetIdentifiers: "LSID"
+idPattern: ""
+idExample: ""
+idResolver: ""
+persistentIDs: "yes"
+taxonomicCoverage: ["algae", "Fungi", "Plantae"]
+knownGaps: ""
+sourceCategory: ["nomenclator"]
+authoritativeFor: ["nomenclature"]
+externalIDs:
+  wikidata: ""
+  globalNames:
+  re3data: ""
+  fairsharing: ""
+distributions:
+  - format: "website"
+    accessPoint: "https://ifpni.org/index.htm"
+    notes: "Requires login."
+publishedIn: []
+aggregatedIn: []
+partOf: []
+host: []
+maintainers: ["valentina-nazarenko", "anna-pavlova"]
+primaryContact: "editors@ifpni.org"

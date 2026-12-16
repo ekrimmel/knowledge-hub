@@ -1,0 +1,12 @@
+# Controlled vocabulary for accessibility in taxonomic resource data files.
+# Values from the GEO OSE Ecosystem Map Data Model. Status: draft, 2026-12-14.
+
+- term: public
+  label: Public
+  definition: Anyone can reach the resource without an account.
+- term: public with login
+  label: Public with login
+  definition: Anyone can reach the resource after creating a free account.
+- term: private
+  label: Private
+  definition: Access is restricted to approved users.

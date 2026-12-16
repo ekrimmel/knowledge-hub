@@ -1,0 +1,53 @@
+# Agent data file template
+#
+# This template is used to record an agent: an organization or a person that hosts,
+# publishes, or maintains a resource. Resource data files reference agents by file
+# name, without the extension, in the host and maintainers fields.
+#
+# The data file must be copied to the _data/agents folder to be added to the site.
+#
+# The filename is the agent's permanent identifier and should not change once
+# published. Filenames should be lowercase, with words delimited by hyphens, and
+# use only ASCII letters.
+#
+# Examples:
+#
+# - Organization: the abbreviation if well known, otherwise the name: vliz.yml,
+#   wikimedia-foundation.yml
+# - Person: given name and family name: mark-uhen.yml, francois-le-coze.yml
+#
+# Do not record personal contact details, such as email addresses, in agent files.
+
+# The full name of the organization or person, for example, Flanders Marine
+# Institute or Mark Uhen. Required.
+name:
+
+# The abbreviation of an organization's name, for example, VLIZ. Optional.
+abbreviation:
+
+# The kind of agent: "organization" or "person". Required.
+type:
+
+# The organization's ROR identifier, as a complete URL, for example,
+# https://ror.org/0496vr396. Organizations only. Optional but recommended.
+ror:
+
+# The person's ORCID identifier, as a complete URL, for example,
+# https://orcid.org/0000-0000-0000-0000. People only. Optional but recommended.
+orcid:
+
+# The agent's website or profile page, as a complete URL. Optional.
+url:
+
+# The Wikidata item (Q identifier) for the agent, for example, "Q2297636".
+# Optional.
+wikidataID:
+
+# Organizations this agent is affiliated with that have their own agent data
+# files, as a list of file names without the extension, for example, ["vliz"].
+# Optional; use [] if none.
+affiliationAgent: []
+
+# Affiliations without an agent data file, as a list of names, for example,
+# ["Naturhistorisches Museum Wien"]. Optional; use [] if none.
+affiliationString: []

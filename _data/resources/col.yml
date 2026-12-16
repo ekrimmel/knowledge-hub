@@ -1,6 +1,6 @@
 doi: 
 title: Catalogue of Life
-annotation: Taxonomic resource with highly variable coverage for fossils.
+annotation: The Catalogue of Life (COL) publishes two releases. The Base Release (this resource) assembles non-overlapping, expert-curated global checklists. See also the COL eXtended Release (COL XR), which builds on the Base Release by adding names, authorships, references, vernacular names, and molecular identifiers (BINs, OTUs) from more than 60,000 overlapping checklists and digitized literature in ChecklistBank, and higher taxonomy in selected groups with gaps. Both releases come out monthly; monthly changes accumulate into an annual version with long-term support.
 creators: 
 publication_date: 
 access_url: https://www.catalogueoflife.org/

@@ -1,11 +1,48 @@
 doi: 
-title: Interim Register of Marine and Nonmarine Genera (IRMING)
-annotation: Useful for higher taxonomy, as well as some lower taxonomy for fossil plants, algae, fungi, cyanobacteria, pollen and spores and microfossils not listed in other databases. Classification for most groups is to genus level only.
-creators: 
+title: Interim Register of Marine and Nonmarine Genera (IRMNG)
+annotation: Useful for higher taxonomy, as well as some lower taxonomy for fossil plants, algae, fungi, cyanobacteria, pollen and spores and microfossils not listed in other databases. Classification for most groups is to genus level only. IRMNG supports queries about homonyms, authorities, parent-child relationships, spelling variants, marine vs. non-marine status, and fossil vs. recent status. It runs on the same Aphia platform as WoRMS.
+creators: "Flanders Marine Institute (VLIZ)"
 publication_date: 
 access_url: https://www.irmng.org/
-access_date: 2025-07-09
-last_modified_at: 2025-07-09
-resource_type: 
-license: 
+access_date: 
+last_modified_at: 2026-10-26
+resource_type: taxonomic resource
+license: "CC BY 4.0"
 topics: [taxonomy]
+datasetStatus: "active"
+accessibility: "public"
+datasetScope: ["fossil", "modern"]
+datasetIdentifiers: "IRMNG ID (integer); LSID"
+idPattern: "urn:lsid:irmng.org:taxname:{id}"
+idExample: ""
+idResolver: "https://irmng.org/aphia.php?p=taxdetails&id={id}"
+persistentIDs: "yes"
+taxonomicCoverage: ["all"]
+knownGaps: "Genus only for most groups."
+sourceCategory: ["aggregator"]
+authoritativeFor: ["nomenclature", "identifiers"]
+externalIDs:
+  wikidata: ""
+  globalNames: 181
+  re3data: ""
+  fairsharing: ""
+distributions:
+  - format: "website"
+    accessPoint: "https://www.irmng.org/aphia.php?p=search"
+    notes: ""
+  - format: "API"
+    accessPoint: "https://www.irmng.org/rest/"
+    notes: "Aphia-style REST web service that supports species-level lookups and searches, as well as higher-level taxon queries. Returns JSON or XML."
+  - format: "DwC-A"
+    accessPoint: "https://www.irmng.org/export/IRMNG_genera_DwCA.zip"
+    notes: "Kingdom to genus only; no species. Updated once or twice a year."
+publishedIn:
+  - resource: "checklistbank"
+    url: "https://www.checklistbank.org/dataset/2007/about"
+  - resource: "col"
+    url: "https://doi.org/10.48580/dfrdl-4f8"
+aggregatedIn: ["colxr"]
+partOf: []
+host: ["vliz"]
+maintainers: ["tony-rees", "nicolas-bailly"]
+primaryContact: ""

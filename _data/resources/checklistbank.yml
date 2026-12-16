@@ -1,0 +1,11 @@
+doi: 
+title: ChecklistBank
+annotation: Repository of taxonomic and nomenclatural datasets, operated by Catalogue of Life in partnership with GBIF. Sources publish checklists here; Catalogue of Life assembles its Base and eXtended Releases from these datasets.
+creators: Catalogue of Life; GBIF
+publication_date: 
+access_url: https://www.checklistbank.org
+access_date: 2026-12-14
+last_modified_at: 2026-12-14
+resource_type: website
+license: 
+topics: [taxonomy, checklist bank]

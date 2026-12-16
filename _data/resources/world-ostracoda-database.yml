@@ -1,12 +1,45 @@
 doi: http://doi.org/10.14284/364
-title: World Ostracoda Database
-annotation: Taxonomic resource providing an authoritative list of the world's Ostracoda taxa both extant and fossil, as well as supporting literature references and descriptions of taxa.
+title: World Ostracoda Database (WoRMS Ostracoda)
+annotation: A global checklist of Ostracoda (recent and fossil), compiled by taxonomic experts and including literature references and descriptions of taxa. Editors curate it on the Aphia platform, and WoRMS aggregates it.
 creators: Brandao S. N., Antonietto L. S., Carvalho A. B. G. D., Pereira J. S., Pereira S. G. G., Praxedes R. A., Sa H. A. B., Sabater L. M.
-publication_date: 
-access_url: https://www.marinespecies.org/ostracoda/
-access_date: 2025-11-13
-last_modified_at: 2025-11-13
-resource_type: website
-license: 
+publication_date:
+access_url: https://www.marinespecies.org/ostracoda
+access_date:
+last_modified_at: 2026-10-26
+resource_type: taxonomic resource
+license: CC BY 4.0
 citation: World Ostracoda Database
 topics: [taxonomy]
+datasetStatus: "active"
+accessibility: "public"
+datasetScope: ["fossil", "modern"]
+datasetIdentifiers: "AphiaID (issued by WoRMS)"
+idPattern: "urn:lsid:marinespecies.org:taxname:{id}"
+idExample: ""
+idResolver: "https://www.marinespecies.org/aphia.php?p=taxdetails&id={id}"
+persistentIDs: "yes"
+taxonomicCoverage: ["Ostracoda"]
+knownGaps: "Focus is on recent taxa; fossil information is included but may be less complete."
+sourceCategory: ["nomenclator", "curated authority"]
+authoritativeFor: ["status", "classification"]
+externalIDs:
+  wikidata: ""
+  globalNames:
+  re3data: ""
+  fairsharing: ""
+distributions:
+  - format: "website"
+    accessPoint: "https://www.marinespecies.org/ostracoda"
+    notes: ""
+  - format: "API"
+    accessPoint: "https://www.marinespecies.org/rest/"
+    notes: "Through the WoRMS REST API, using AphiaIDs."
+  - format: "website"
+    accessPoint: "https://www.gbif.org/dataset/5c3dc687-cd62-4d3f-8812-16b804d8d282"
+    notes: "Checklist on GBIF."
+publishedIn: []
+aggregatedIn: ["colxr"]
+partOf: ["worms"]
+host: ["vliz"]
+maintainers: ["simone-brandao"]
+primaryContact: ""

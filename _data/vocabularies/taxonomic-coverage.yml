@@ -1,0 +1,54 @@
+# Controlled vocabulary for taxonomicCoverage in taxonomic resource data files.
+# taxonID is the Wikidata item for the taxon, so the knowledge graph can link to
+# taxa rather than strings. Status: draft, 2026-12-14. taxonIDs resolved from
+# Wikidata taxon names (P225); "all" and "algae" have none.
+
+- term: all
+  label: All groups
+  taxonID: ""
+- term: Animalia
+  label: Animals
+  taxonID: "Q729"
+- term: Arthropoda
+  label: Arthropods
+  taxonID: "Q1360"
+- term: Brachiopoda
+  label: Brachiopods
+  taxonID: "Q178272"
+- term: Bryozoa
+  label: Bryozoans
+  taxonID: "Q148134"
+- term: Cnidaria
+  label: Cnidarians
+  taxonID: "Q25441"
+- term: Echinodermata
+  label: Echinoderms
+  taxonID: "Q44631"
+- term: Echinoidea
+  label: Echinoids
+  taxonID: "Q83483"
+- term: Foraminifera
+  label: Foraminifera
+  taxonID: "Q107027"
+- term: Fungi
+  label: Fungi
+  taxonID: "Q764"
+- term: Graptolithina
+  label: Graptolites
+  taxonID: "Q332403"
+- term: Mollusca
+  label: Molluscs
+  taxonID: "Q25326"
+- term: Ostracoda
+  label: Ostracods
+  taxonID: "Q276412"
+- term: Plantae
+  label: Plants
+  taxonID: "Q756"
+- term: Porifera
+  label: Sponges
+  taxonID: "Q18960"
+- term: algae
+  label: Algae
+  taxonID: ""
+  definition: Informal grouping; algae are not a single taxon.

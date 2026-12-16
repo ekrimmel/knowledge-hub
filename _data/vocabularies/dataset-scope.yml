@@ -1,0 +1,9 @@
+# Controlled vocabulary for datasetScope in taxonomic resource data files.
+# A resource can take both values. Status: draft, 2026-12-14.
+
+- term: fossil
+  label: Fossil
+  definition: Includes taxa known from the fossil record.
+- term: modern
+  label: Modern
+  definition: Includes extant taxa.

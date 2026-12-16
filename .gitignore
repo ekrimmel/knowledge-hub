@@ -5,6 +5,8 @@
 __pycache__
 _site
 
+.DS_Store
+
 collections/_topics
 _data/resources-updated
 _data/indexed.yml

@@ -1,0 +1,185 @@
+# Manual taxonomic resource data file template
+#
+# This template is used to record metadata about a taxonomic resource, like a
+# nomenclator, checklist, or taxonomic database, that is not hosted on Zenodo. It
+# includes every field in data-file-manual.yml, followed by fields specific to
+# taxonomic resources.
+#
+# The data file must be copied to the _data/resources folder to be added to the site.
+#
+# The filename should include the author and publication year of the resource, or
+# the resource's title or short name. Filenames should be lowercase, with words and
+# numbers delimited by hyphens. Years may include an alphabetic suffix if necessary
+# to distinguish publications with the same authors and year.
+#
+# Examples:
+#
+# - One author: smith-2021.yml
+# - Two authors: smith-and-thomas-2023.yml
+# - Three or more authors: smith-et-al-2022.yml
+# - Organizational author: smith-organization-2022.yml
+# - Multiple publications from the same year: smith-2021a.yml, smith-2021b.yml
+# - Website: pteridoportal.yml
+# - Taxonomic resource: worms.yml, world-foraminifera-database.yml
+
+# The DOI as a complete URL, for example, https://doi.org/10.14284/305.
+# Optional but recommended.
+doi:
+
+# The title of the resource, followed by its abbreviation in parentheses, for
+# example, World Register of Marine Species (WoRMS). Omit the parenthetical if the
+# resource has no abbreviation or the abbreviation is the same as the title, for
+# example, World Foraminifera Database. Required.
+title:
+
+# A short description of the resource, used to annotate the citation when the
+# resource appears on the site. Required.
+annotation:
+
+# The institution that hosts or publishes the resource, for example, Flanders
+# Marine Institute (VLIZ). For resources without an institution, list the authors
+# instead. Optional but recommended.
+creators:
+
+# The publication date, formatted as yyyy-mm-dd. Optional; often not relevant for
+# taxonomic resources.
+publication_date:
+
+# The complete URL to the resource landing page. The resource title links here on
+# the site. Required if there is no DOI; otherwise provide only if the landing
+# page differs from the DOI URL.
+access_url:
+
+# The date the resource was accessed, formatted as yyyy-mm-dd. Leave blank for
+# taxonomic resources; last_modified_at records when the entry was last reviewed.
+access_date:
+
+# The date this entry was last reviewed, formatted as yyyy-mm-dd. Required.
+last_modified_at:
+
+# The type of resource. Always "taxonomic resource" for this template. Required.
+resource_type: taxonomic resource
+
+# The license the resource is released under, for example, CC BY 4.0. Optional
+# but recommended.
+license:
+
+# The in-text citation to use when this resource is cited with the resource_link
+# widget. Required. The citation format is:
+# - One author: Smith (2025)
+# - Two authors: Smith and Jones (2025)
+# - More than two authors: Smith et al. (2025)
+# - No personal authors: the title or abbreviation, for example, WoRMS
+citation:
+
+# A list of topics relevant to the resource, for example, [taxonomy, nomenclature].
+# Topics must come from _data/topics.yml. Always include taxonomy for this
+# template. Required.
+topics: [taxonomy]
+
+# ---------------------------------------------------------------------------------
+# Taxonomic resource fields
+# ---------------------------------------------------------------------------------
+
+# Whether the resource is maintained: "active" or "inactive". Optional.
+datasetStatus: ""
+
+# Who can reach the resource: "public", "public with login", or "private".
+# Exceptions for a single access point go in that distribution's notes. Required.
+accessibility: ""
+
+# Whether the resource includes fossil taxa, modern taxa, or both, as a list, for
+# example, ["fossil", "modern"]. Required.
+datasetScope: []
+
+# The identifiers the resource issues for names or taxa, with their format, for
+# example, "AphiaID (integer); LSID". Optional but recommended.
+datasetIdentifiers: ""
+
+# The pattern for a resolvable identifier, with {id} as the placeholder, for
+# example, "urn:lsid:marinespecies.org:taxname:{id}". Optional.
+idPattern: ""
+
+# One complete identifier that follows idPattern, for example,
+# "urn:lsid:marinespecies.org:taxname:2". Optional.
+idExample: ""
+
+# A browser-resolvable URL for an identifier, with {id} as the placeholder, for
+# example, "https://www.marinespecies.org/aphia.php?p=taxdetails&id={id}". Needed
+# when idPattern is not an HTTP URL (for example, an LSID); otherwise repeat
+# idPattern. Optional.
+idResolver: ""
+
+# Whether the identifiers are persistent: "yes", "no", or "partial". Optional.
+persistentIDs: ""
+
+# The taxonomic groups the resource covers, as a list, for example, ["Mollusca"].
+# Use ["all"] for resources that cover all groups. Required; use [] if unknown.
+taxonomicCoverage: []
+
+# Known gaps or cautions about coverage or quality. Optional.
+knownGaps: ""
+
+# The resource's roles in the taxonomic ecosystem, as a list drawn from
+# "primary source", "original description", "nomenclator", "curated authority",
+# and "aggregator", for example, ["nomenclator", "curated authority"]. Required;
+# use [] if unknown.
+sourceCategory: []
+
+# What the resource is authoritative for, as a list drawn from "classification",
+# "identifiers", "nomenclature", and "status", for example,
+# ["status", "classification"]. Required; use [] if unknown or none apply.
+authoritativeFor: []
+
+# Identifiers for this resource in other registries, as bare IDs without a URL
+# prefix. Leave a key blank if the resource has no record there. Optional.
+#   wikidata: the Wikidata item (Q identifier), for example, "Q38840"
+#   globalNames: the Global Names data source number, as an integer, for example, 9
+#   re3data: the re3data identifier, for example, "r3d100010591"
+#   fairsharing: the FAIRsharing identifier, for example, "FAIRsharing.abc123"
+externalIDs:
+  wikidata: ""
+  globalNames:
+  re3data: ""
+  fairsharing: ""
+
+# The ways to access the resource, with one entry per access point. format is one
+# of "website", "API", "DwC-A", "data files", "PDF", or "print publication".
+# Optional but recommended.
+distributions:
+  - format: ""
+    accessPoint: ""
+    notes: ""
+
+# Platforms the resource deposits its own content on, with one entry per
+# platform. resource is the platform's data file name without the extension, for
+# example, "checklistbank" or "col"; url is this resource's page or DOI on that
+# platform. Optional; use [] if none.
+publishedIn:
+  - resource: ""
+    url: ""
+
+# Resources that harvest a copy of this resource's content, as a list of their
+# data file names without the extension, for example, ["colxr"]. The source keeps
+# its own identifiers and editorial control. Optional; use [] if none.
+aggregatedIn: []
+
+# Larger resources this resource is a component of, as a list of their data file
+# names without the extension, for example, ["worms"]. A component shares the
+# parent's platform, identifiers, and governance; a shared platform alone is not
+# enough. Optional; use [] if none.
+partOf: []
+
+# The organization that hosts or publishes the resource, as a list of agent data
+# file names without the extension, for example, ["vliz"]. Agents are defined in
+# _data/agents. Optional but recommended; use [] if unknown.
+host: []
+
+# The people or organizations who maintain the resource, as a list of agent data
+# file names without the extension, for example, ["mark-uhen"]. Optional; use []
+# if unknown.
+maintainers: []
+
+# A generic contact email or contact page for the resource, for example,
+# "editors@ifpni.org". Do not record personal email addresses. Optional.
+primaryContact: ""
