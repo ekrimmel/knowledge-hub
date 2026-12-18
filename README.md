@@ -87,7 +87,7 @@ Use Jekyll's `relative_url` filter to link to other pages on the site. This filt
 For example, to link a page in a collection, e.g. the file located at `[collections/_community/pdwg-happy-hours.md](collections/_community/pdwg-happy-hours.md)`: 
 
 ```
-[PDWG Happy Hours]{{ "/community/pdwg-happy-hours" | relative_url }}
+[PDWG Happy Hours]({{ "/community/pdwg-happy-hours" | relative_url }})
 ```
 
 You can also link to a top-level page, i.e. a collection:
