@@ -7,7 +7,8 @@
 {%- if resource -%}
 {%- assign taxonomic = false -%}
 {%- if resource.resource_type == "taxonomic resource" -%}{%- assign taxonomic = true -%}{%- endif -%}
-<strong><a class="external" href="{{ resource.access_url }}">{{ resource.title }}</a></strong>
+{%- assign card_url = resource.access_url | default: resource.doi -%}
+<strong>{%- if card_url -%}<a class="external" href="{{ card_url }}">{{ resource.title }}</a>{%- else -%}{{ resource.title }}{%- endif -%}</strong>
 {%- if taxonomic and resource.host.size > 0 -%}
 <p><i>{%- for a in resource.host -%}{%- assign ag = site.data.agents[a] -%}{%- if ag -%}{{ ag.name }}{%- if ag.abbreviation -%} ({{ ag.abbreviation }}){%- endif -%}{%- else -%}{{ a }}{%- endif -%}{%- unless forloop.last -%}; {% endunless -%}{%- endfor -%}</i></p>
 {%- elsif resource.creators -%}
