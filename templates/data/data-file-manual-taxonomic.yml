@@ -97,7 +97,9 @@ datasetScope: []
 datasetIdentifiers: ""
 
 # The pattern for a resolvable identifier, with {id} as the placeholder, for
-# example, "urn:lsid:marinespecies.org:taxname:{id}". Optional.
+# example, "urn:lsid:marinespecies.org:taxname:{id}". If the resource's identifiers
+# also include the taxon's rank, use {rank} as a second placeholder, here and in
+# idResolver, for example, "urn:idName:ifpni.org:{rank}:{id}". Optional.
 idPattern: ""
 
 # One complete identifier that follows idPattern, for example,
@@ -114,14 +116,17 @@ idResolver: ""
 persistentIDs: ""
 
 # The taxonomic groups the resource covers, as a list, for example, ["Mollusca"].
-# Use ["all"] for resources that cover all groups. Required; use [] if unknown.
+# Values come from _data/vocabularies/taxonomic-coverage.yml, which also assigns each
+# value to the high-level groups used to filter resources on the site. Use ["all"] for
+# resources that cover all groups, and ["all", "ichnotaxa"] if they also cover trace
+# fossils. Required; use [] if unknown.
 taxonomicCoverage: []
 
 # Known gaps or cautions about coverage or quality. Optional.
 knownGaps: ""
 
 # The resource's roles in the taxonomic ecosystem, as a list drawn from
-# "primary source", "original description", "nomenclator", "curated authority",
+# "primary source", "nomenclator", "curated authority",
 # and "aggregator", for example, ["nomenclator", "curated authority"]. Required;
 # use [] if unknown.
 sourceCategory: []

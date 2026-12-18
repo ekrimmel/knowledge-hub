@@ -2,7 +2,8 @@
 Lists every resource with resource_type "taxonomic resource": filter buttons, a
 sortable comparison table, then the full resource cards. The table and cards are
 each in their own collapsible section (open by default). Filters hide rows and
-cards together; sorting the table reorders the cards to match. Usage:
+cards together; sorting the table reorders the cards to match. The Coverage filter
+uses the high-level groups in taxonomic-group.yml, not individual taxa. Usage:
 {% include taxonomic_resource_overview %}
 {% include taxonomic_resource_overview cards=false %}
 {% include taxonomic_resource_overview table_open=false cards_open=false %}
@@ -15,10 +16,17 @@ cards together; sorting the table reorders the cards to match. Usage:
 {%- endif -%}
 {%- endfor -%}
 {%- assign _tro_keys = _tro_keys | sort -%}
+{%- assign _tro_used = "|" -%}
+{%- for _tro_entry in _tro_keys -%}
+{%- assign _tro_k = _tro_entry | split: "|" | last -%}
+{%- assign r = site.data["resources-updated"][_tro_k] -%}
+{%- capture _tro_grp -%}{% include taxonomic_groups coverage=r.taxonomicCoverage %}{%- endcapture -%}
+{%- assign _tro_used = _tro_used | append: _tro_grp | append: "|" -%}
+{%- endfor -%}
 <div class="taxonomic-overview-root" id="taxonomic-overview">
 <h3 id="filter-resources">View and filter resources</h3>
 <div class="tro-filters">
-{%- assign _tro_groups = "role;sourceCategory;source-category;Category,auth;authoritativeFor;authoritative-for;Authoritative for,coverage;taxonomicCoverage;taxonomic-coverage;Coverage" | split: "," -%}
+{%- assign _tro_groups = "role;sourceCategory;source-category;Category,auth;authoritativeFor;authoritative-for;Authoritative for,coverage;taxonomicCoverage;taxonomic-group;Coverage" | split: "," -%}
 {%- for _tro_g in _tro_groups -%}
 {%- assign _tro_gp = _tro_g | split: ";" -%}
 {%- assign _tro_field = _tro_gp[1] -%}
@@ -26,11 +34,16 @@ cards together; sorting the table reorders the cards to match. Usage:
 <div class="tro-filters__group" role="group" aria-label="{{ _tro_gp[3] }}"><span class="tro-filters__label">{{ _tro_gp[3] }}</span>
 {%- for _tro_t in site.data.vocabularies[_tro_vocab] -%}
 {%- assign _tro_found = false -%}
+{%- if _tro_vocab == "taxonomic-group" -%}
+{%- assign _tro_want = _tro_t.term | prepend: "|" | append: "|" -%}
+{%- if _tro_used contains _tro_want -%}{%- assign _tro_found = true -%}{%- endif -%}
+{%- else -%}
 {%- for _tro_entry in _tro_keys -%}
 {%- assign _tro_k = _tro_entry | split: "|" | last -%}
 {%- assign _tro_vals = site.data["resources-updated"][_tro_k][_tro_field] -%}
 {%- if _tro_vals contains _tro_t.term -%}{%- assign _tro_found = true -%}{%- break -%}{%- endif -%}
 {%- endfor -%}
+{%- endif -%}
 {%- if _tro_found -%}<button type="button" class="tro-filter" data-group="{{ _tro_gp[0] }}" data-value="{{ _tro_t.term }}" aria-pressed="false">{{ _tro_t.label }}</button>{%- endif -%}
 {%- endfor -%}
 </div>
@@ -47,7 +60,8 @@ cards together; sorting the table reorders the cards to match. Usage:
 {%- capture _tro_cat -%}{% for x in r.sourceCategory %}{% include vocab_label vocab='source-category' term=x %}{% unless forloop.last %}, {% endunless %}{% endfor %}{%- endcapture -%}
 {%- capture _tro_auth -%}{% for x in r.authoritativeFor %}{% include vocab_label vocab='authoritative-for' term=x %}{% unless forloop.last %}, {% endunless %}{% endfor %}{%- endcapture -%}
 {%- capture _tro_cov -%}{% for x in r.taxonomicCoverage %}{% include vocab_label vocab='taxonomic-coverage' term=x %}{% unless forloop.last %}, {% endunless %}{% endfor %}{%- endcapture -%}
-<tr data-tro-item="{{ _tro_key }}" data-scope="{{ r.datasetScope | join: '|' }}" data-role="{{ r.sourceCategory | join: '|' }}" data-auth="{{ r.authoritativeFor | join: '|' }}" data-coverage="{{ r.taxonomicCoverage | join: '|' }}" data-sort-title="{{ r.title | downcase | escape }}" data-sort-role="{{ _tro_cat | downcase | escape }}" data-sort-auth="{{ _tro_auth | downcase | escape }}" data-sort-coverage="{{ _tro_cov | downcase | escape }}">
+{%- capture _tro_grp -%}{% include taxonomic_groups coverage=r.taxonomicCoverage %}{%- endcapture -%}
+<tr data-tro-item="{{ _tro_key }}" data-scope="{{ r.datasetScope | join: '|' }}" data-role="{{ r.sourceCategory | join: '|' }}" data-auth="{{ r.authoritativeFor | join: '|' }}" data-coverage="{{ _tro_grp }}" data-sort-title="{{ r.title | downcase | escape }}" data-sort-role="{{ _tro_cat | downcase | escape }}" data-sort-auth="{{ _tro_auth | downcase | escape }}" data-sort-coverage="{{ _tro_cov | downcase | escape }}">
 <td><a href="#{{ _tro_key }}">{{ r.title }}</a></td>
 <td>{{ _tro_cat }}</td>
 <td>{{ _tro_auth }}</td>
@@ -63,7 +77,8 @@ cards together; sorting the table reorders the cards to match. Usage:
 {%- assign _tro_key = _tro_entry | split: "|" | last -%}
 {%- assign r = site.data["resources-updated"][_tro_key] -%}
 {%- assign _tro_file = _tro_key | append: ".yml" -%}
-<div id="{{ _tro_key }}" class="taxonomic-overview__card" data-tro-item="{{ _tro_key }}" data-scope="{{ r.datasetScope | join: '|' }}" data-role="{{ r.sourceCategory | join: '|' }}" data-auth="{{ r.authoritativeFor | join: '|' }}" data-coverage="{{ r.taxonomicCoverage | join: '|' }}">{% include resource_card filename=_tro_file %}</div>
+{%- capture _tro_grp -%}{% include taxonomic_groups coverage=r.taxonomicCoverage %}{%- endcapture -%}
+<div id="{{ _tro_key }}" class="taxonomic-overview__card" data-tro-item="{{ _tro_key }}" data-scope="{{ r.datasetScope | join: '|' }}" data-role="{{ r.sourceCategory | join: '|' }}" data-auth="{{ r.authoritativeFor | join: '|' }}" data-coverage="{{ _tro_grp }}">{% include resource_card filename=_tro_file %}</div>
 {%- endfor -%}
 </div>
 </details>

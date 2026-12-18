@@ -1,0 +1,13 @@
+{%- comment -%}
+Outputs the high-level groups for a list of taxonomicCoverage terms, without
+duplicates and joined by "|". Groups come from the groups key in
+_data/vocabularies/taxonomic-coverage.yml. Usage:
+{% include taxonomic_groups coverage=r.taxonomicCoverage %}
+{%- endcomment -%}
+{%- assign _tg_out = "" | split: "" -%}
+{%- for _tg_c in include.coverage -%}
+{%- for _tg_t in site.data.vocabularies["taxonomic-coverage"] -%}
+{%- if _tg_t.term == _tg_c -%}{%- assign _tg_out = _tg_out | concat: _tg_t.groups -%}{%- break -%}{%- endif -%}
+{%- endfor -%}
+{%- endfor -%}
+{{- _tg_out | uniq | join: "|" -}}

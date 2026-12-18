@@ -1,0 +1,23 @@
+# Controlled vocabulary for the high-level groups used to filter taxonomic resources
+# Groups match the resource sections on the how-to guide "Manage data about taxonomy"
+# These terms are not entered in data files. Each term in taxonomic-coverage.yml lists
+# the groups it belongs to, so a resource's groups follow from its taxonomicCoverage
+
+- term: all
+  label: All groups
+  definition: Covers higher taxonomy across fossil taxonomic groups.
+- term: micropaleontology
+  label: micropaleontology
+  definition: Microfossils, such as foraminifera and ostracods. For pollen and spores, see paleobotany.
+- term: ichnology
+  label: ichnology/trace fossils
+  definition: Trace fossils, such as tracks, burrows, and eggs.
+- term: invertebrates
+  label: invertebrate paleontology
+  definition: Invertebrate animals.
+- term: paleobotany
+  label: paleobotany
+  definition: Plants, algae, and fungi, including palynology.
+- term: vertebrates
+  label: vertebrate paleontology
+  definition: Vertebrate animals.

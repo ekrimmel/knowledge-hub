@@ -1,53 +1,99 @@
 # Controlled vocabulary for taxonomicCoverage tag in taxonomic resource data files
 # taxonID is the Wikidata item for the taxon, so the knowledge graph can link to
-# taxa rather than strings
+# taxa rather than strings. Blank means no match, or not yet confirmed
+# groups lists the high-level groups (see taxonomic-group.yml) the term belongs to,
+# for filtering on the site. "all" leaves out ichnology, because most general
+# resources don't cover trace fossils; add "ichnotaxa" to the ones that do
 
 - term: all
   label: all groups
   taxonID: ""
+  groups: [all, micropaleontology, invertebrates, paleobotany, vertebrates]
 - term: Animalia
   label: Animals
   taxonID: "Q729"
+  groups: [invertebrates, vertebrates]
+- term: Annelida
+  label: Annelids
+  taxonID: "Q25522"
+  groups: [invertebrates]
 - term: Arthropoda
   label: Arthropods
   taxonID: "Q1360"
+  groups: [invertebrates]
 - term: Brachiopoda
   label: Brachiopods
   taxonID: "Q178272"
+  groups: [invertebrates]
 - term: Bryozoa
   label: Bryozoans
   taxonID: "Q148134"
+  groups: [invertebrates]
 - term: Cnidaria
   label: Cnidarians
   taxonID: "Q25441"
+  groups: [invertebrates]
 - term: Echinodermata
   label: Echinoderms
   taxonID: "Q44631"
+  groups: [invertebrates]
 - term: Echinoidea
   label: Echinoids
   taxonID: "Q83483"
+  groups: [invertebrates]
 - term: Foraminifera
   label: Foraminifera
   taxonID: "Q107027"
+  groups: [micropaleontology]
 - term: Fungi
   label: Fungi
   taxonID: "Q764"
+  groups: [paleobotany]
 - term: Graptolithina
   label: Graptolites
   taxonID: "Q332403"
+  groups: [invertebrates]
 - term: Mollusca
   label: Molluscs
   taxonID: "Q25326"
+  groups: [invertebrates]
 - term: Ostracoda
   label: Ostracods
   taxonID: "Q276412"
+  groups: [micropaleontology, invertebrates]
 - term: Plantae
   label: Plants
   taxonID: "Q756"
+  groups: [paleobotany]
 - term: Porifera
   label: Sponges
   taxonID: "Q18960"
+  groups: [invertebrates]
 - term: algae
   label: Algae
   taxonID: ""
+  groups: [paleobotany]
   definition: Informal grouping; algae are not a single taxon.
+- term: ichnotaxa
+  label: Trace fossils
+  taxonID: ""
+  groups: [ichnology]
+  definition: Taxa based on the fossilized work of organisms; ichnotaxa are not a single taxon.
+- term: Vertebrata
+  label: Vertebrates
+  taxonID: "Q25241"
+  groups: [vertebrates]
+- term: Cyanobacteria
+  label: Cyanobacteria
+  taxonID: "Q93315"
+  groups: [paleobotany]
+- term: protists
+  label: Protists
+  taxonID: "Q10892"
+  groups: [micropaleontology]
+  definition: Informal grouping; protists are not a single taxon. Use Foraminifera or algae where they apply.
+- term: microproblematica
+  label: Microproblematica
+  taxonID: ""
+  groups: [micropaleontology]
+  definition: Microfossils of uncertain affinity; microproblematica are not a single taxon.
