@@ -1,5 +1,6 @@
 print("Loading utils")
 
+import copy
 import hashlib
 import io
 import re
@@ -374,58 +375,198 @@ def add_tooltips(path, glossary=None, exclude=(".github", "README.md", "vendor")
                 f.write(content_)
 
 
+# Fields in _data/glossaries/dwc.yml that people write by hand
+PALEO_FIELDS = {"paleoStatus": "", "paleoUsage": "", "paleoExamples": []}
+
+# Namespaces included in the Darwin Core implementation guide by default. Other
+# terms join the guide if someone adds a paleoStatus to them in dwc.yml.
+GUIDE_NAMESPACES = {"dwc", "dc", "chrono", "chronoiri"}
+
+# Terms in those namespaces to leave out by default. dcterms:language takes an IRI, so it
+# is the equivalent of a dwciri term. The guide includes dc:language instead.
+GUIDE_EXCLUDED = {"http://purl.org/dc/terms/language"}
+
+DWC_HEADER = """\
+# Glossary of Darwin Core terms, with guidance for paleo data
+#
+# Terms are grouped by class, in the same order as the Darwin Core Quick Reference Guide
+# (https://dwc.tdwg.org/terms/).
+#
+# scripts/precommit.py rebuilds this file from the TDWG term list. It overwrites every
+# field except these three, which are written by hand:
+#
+#   paleoStatus    a term from _data/vocabularies/paleo-status.yml; blank if the term has
+#                  not been reviewed for paleo yet
+#   paleoUsage     how to interpret the term for paleo data (Markdown). Required if
+#                  paleoStatus is "recommended with paleo-specific guidance" or "use another
+#                  term"; otherwise leave it blank
+#   paleoExamples  a list of example values for paleo data (Markdown)
+#
+# Terms that have a paleoStatus field appear in the implementation guide on
+# how-to-guides/use-darwin-core, even if the field is blank. To add another term to the
+# guide, such as a dwciri term, add the three fields to it. To leave a class and all of
+# its terms out of the guide, set paleoStatus on the class itself to "not applicable".
+# Comments added below this line are lost when the file is rebuilt.
+
+"""
+
+
 def add_dwc_terms(session):
-    """Updates the glossary with terms from Darwin Core"""
+    """Updates the glossary with terms from Darwin Core
+
+    Definitions, comments, examples, classes, and the order of terms come from TDWG.
+    The fields in PALEO_FIELDS are written by hand, so they carry over from the
+    existing file.
+    """
 
     def assign_namespace(val):
-        if "dwc/terms" in val:
-            return "dwc"
-        elif "dwc/iri" in val:
-            return "dwciri"
-        elif "dublincore" in val:
-            return "dc"
-        elif "rs.tdwg.org/ac" in val:
-            return "ac"
-        else:
-            raise ValueError(f"Unknown namespace: {val}")
+        for pattern, namespace in (
+            ("/dwc/terms", "dwc"),
+            ("/dwc/iri", "dwciri"),
+            ("dublincore", "dc"),
+            ("/chrono/terms", "chrono"),
+            ("/chrono/iri", "chronoiri"),
+            ("/eco/terms", "eco"),
+            ("/eco/iri", "ecoiri"),
+            ("rs.tdwg.org/ac", "ac"),
+        ):
+            if pattern in val:
+                return namespace
+        print(f" Skipped term with unknown namespace: {val}")
+        return ""
+
+    def fetch(path):
+        resp = session.get(
+            f"https://raw.githubusercontent.com/tdwg/dwc/refs/heads/master/{path}"
+        )
+        resp.raise_for_status()
+        return resp.text
 
     source = "Darwin Core"
-    url = "https://raw.githubusercontent.com/tdwg/dwc/refs/heads/master/vocabulary/term_versions.csv"
-    resp = session.get(url)
-    df = pd.read_csv(io.StringIO(resp.text))
+    df = pd.read_csv(
+        io.StringIO(fetch("vocabulary/term_versions.csv")),
+        dtype=str,
+        keep_default_na=False,
+    )
 
     # Restrict to recommended terms
-    df = df[df["status"] == "recommended"]
-
-    # Assign namespaces based on IRI
+    df = df[df["status"] == "recommended"].copy()
     df["namespace"] = df["iri"].apply(assign_namespace)
+    df["organized_in"] = df["organized_in"].str.rstrip("/").str.split("/").str[-1]
 
-    glossary = [t for t in GLOSSARY.values() if t.get("source") != source]
+    # Follow the order of the Darwin Core Quick Reference Guide, which lists each class
+    # followed by its properties. Properties listed before the first class apply to the
+    # record as a whole. The guide ends with classes that have no properties, followed by
+    # leftovers, so use the class from the term list there instead.
+    rows = {row["term_iri"]: row for _, row in df.iterrows()}
+    has_properties = {"Record-level", *df["organized_in"]}
+    classes = {}
+    order = {}
+    current = "Record-level"
+    for i, iri in enumerate(fetch("build/qrg-template/qrg-list.csv").split()[1:]):
+        row = rows.get(iri)
+        if row is None or row["namespace"].endswith("iri"):
+            continue
+        if row["rdf_type"].endswith("Class"):
+            current = row["term_localName"]
+        elif current not in has_properties:
+            continue
+        classes[iri] = current
+        order[iri] = i
+
+    # Add terms that the guide does not place
+    literals = {}
+    for iri, row in rows.items():
+        if row["namespace"].endswith("iri"):
+            continue
+        if iri not in classes:
+            if row["rdf_type"].endswith("Class"):
+                classes[iri] = row["term_localName"]
+            elif row["organized_in"] in ("", "terms", "1.1"):
+                classes[iri] = "Record-level"
+            else:
+                classes[iri] = row["organized_in"]
+            order[iri] = len(rows)
+        literals[(row["namespace"], row["term_localName"])] = iri
+
+    # Put each term that takes an IRI after the literal term of the same name, if any
+    for iri, row in rows.items():
+        if row["namespace"].endswith("iri"):
+            key = (row["namespace"].removesuffix("iri"), row["term_localName"])
+            twin = literals.get(key)
+            classes[iri] = classes[twin] if twin else "UseWithIRI"
+            order[iri] = order[twin] + 0.5 if twin else len(rows) + 1
+
+    # Leave out the Humboldt Extension (eco), which covers ecological surveys
+    df = df[~df["namespace"].isin(["", "eco", "ecoiri"])]
+
+    # Read the hand-written fields from the existing file. Match on URL because Dublin
+    # Core has two versions of some terms, such as language.
+    path = BASEPATH / "_data" / "glossaries" / "dwc.yml"
+    with open(path, encoding="utf-8") as f:
+        existing = {t["url"]: t for t in yaml.safe_load(f) or []}
+
+    dwc_terms = []
+    positions = {}
     for _, row in df.iterrows():
         term = row["term_localName"]
-        glossary.append(
-            {
-                "term": term,
-                "definition": row["definition"],
-                "namespace": row["namespace"],
-                "source": source,
-                "url": f"https://dwc.tdwg.org/terms/#dwc:{term}",
-            }
-        )
-    glossary.sort(key=lambda t: t["term"].lower())
+        namespace = row["namespace"]
+        entry = {
+            "term": term,
+            "definition": row["definition"],
+            "namespace": namespace,
+            "source": source,
+            # Terms from outside the dwc namespace link to their own IRI
+            "url": (
+                f"https://dwc.tdwg.org/terms/#dwc:{term}"
+                if namespace == "dwc"
+                else row["term_iri"]
+            ),
+            "class": classes[row["term_iri"]],
+            "comments": row["comments"],
+            "examples": row["examples"],
+        }
+        old = existing.pop(entry["url"], {})
+        for key, default in PALEO_FIELDS.items():
+            if key in old:
+                # Copy so that YAML writes shared lists in full, not as aliases
+                entry[key] = copy.copy(old[key])
+            elif namespace in GUIDE_NAMESPACES and entry["url"] not in GUIDE_EXCLUDED:
+                entry[key] = type(default)()
+        dwc_terms.append(entry)
+        positions[entry["url"]] = order[row["term_iri"]]
 
-    with open(
-        BASEPATH / "_data" / "glossaries" / "dwc.yml", "w", encoding="utf-8"
-    ) as f:
-        dwc_terms = [t for t in glossary if t.get("source") == source]
+    # Keep terms that TDWG no longer recommends if they have paleo guidance
+    for old in existing.values():
+        if any(old.get(key) for key in PALEO_FIELDS):
+            name = f"{old['namespace']}:{old['term']}"
+            print(f" {name} is no longer recommended by TDWG. Please review")
+            old["retired"] = True
+            dwc_terms.append(old)
+
+    # Sort by class, then by position within the class. Retired terms go last.
+    last = len(rows) + 2
+    class_positions = {}
+    for entry in dwc_terms:
+        position = positions.get(entry["url"], last)
+        name = entry.get("class", "")
+        class_positions[name] = min(position, class_positions.get(name, last))
+    dwc_terms.sort(
+        key=lambda t: (
+            class_positions[t.get("class", "")],
+            t.get("class", ""),
+            positions.get(t["url"], last),
+            t["term"].lower(),
+        )
+    )
+
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(DWC_HEADER)
         yaml.safe_dump(dwc_terms, f, allow_unicode=True, sort_keys=False)
 
-    GLOSSARY.update(
-        {
-            (t.get("namespace", "") + ":" + t["term"].lower()).lstrip(":"): t
-            for t in glossary
-        }
-    )
+    for key in [k for k, t in GLOSSARY.items() if t.get("source") == source]:
+        del GLOSSARY[key]
+    GLOSSARY.update({f"{t['namespace']}:{t['term'].lower()}": t for t in dwc_terms})
     return GLOSSARY
 
 
