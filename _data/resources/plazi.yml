@@ -5,9 +5,10 @@ creators: Plazi
 publication_date:
 access_url: https://plazi.org/treatmentbank
 access_date:
-last_modified_at: 2026-10-26
+last_modified_at: 2026-12-17
 resource_type: taxonomic resource
 license: CC0
+citation: Plazi TreatmentBank
 topics: [taxonomy]
 datasetStatus: "active"
 accessibility: "public"
@@ -22,7 +23,7 @@ knownGaps: "Coverage follows the journals Plazi processes, mostly recent zoologi
 sourceCategory: ["aggregator"]
 authoritativeFor: ["identifiers"]
 externalIDs:
-  wikidata: ""
+  wikidata: "Q54857867"
   globalNames: 194
   re3data: ""
   fairsharing: ""

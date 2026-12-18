@@ -1,11 +1,39 @@
 doi: https://doi.org/10.17161/PC.1808.8287
-title: A Synoptical Classification of the Bivalvia (Mollusca) 
+title: A Synoptical Classification of the Bivalvia (Mollusca)
 annotation: Useful reference for high taxonomy (down to subfamily) of bivalves. Comprehensive for the fossil record. Precursor to the  Digital Treatise for Bivalvia.
 creators: Joseph G. Carter et al.
 publication_date: 2011-10-27
-access_url: 
-access_date: 2025-07-09
-last_modified_at: 2025-07-09
-resource_type:  publication
-license: 
+access_url:
+access_date:
+last_modified_at: 2026-12-17
+resource_type: taxonomic resource
+license:
+citation: Carter et al. (2011)
 topics: [taxonomy]
+datasetStatus: ""
+accessibility: "public"
+datasetScope: ["fossil", "modern"]
+datasetIdentifiers: ""
+idPattern: ""
+idExample: ""
+idResolver: ""
+persistentIDs: ""
+taxonomicCoverage: ["Mollusca"]
+knownGaps: "Bivalves only, down to subfamily."
+sourceCategory: ["curated authority"]
+authoritativeFor: ["status", "classification"]
+externalIDs:
+  wikidata: ""
+  globalNames:
+  re3data: ""
+  fairsharing: ""
+distributions:
+  - format: "PDF"
+    accessPoint: "https://doi.org/10.17161/PC.1808.8287"
+    notes: ""
+publishedIn: []
+aggregatedIn: []
+partOf: []
+host: []
+maintainers: []
+primaryContact: ""

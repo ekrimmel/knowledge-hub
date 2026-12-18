@@ -1,11 +1,39 @@
-doi: 
+doi:
 title: AlgaeBase
 annotation: Useful for information about diatoms, both extant and extinct.
-creators: 
-publication_date: 
+creators:
+publication_date:
 access_url: https://www.algaebase.org/
-access_date: 2025-07-09
-last_modified_at: 2025-07-09
-resource_type: website
-license: 
+access_date:
+last_modified_at: 2026-12-17
+resource_type: taxonomic resource
+license: See Terms of Use
+citation: AlgaeBase
 topics: [taxonomy]
+datasetStatus: ""
+accessibility: "public"
+datasetScope: ["fossil", "modern"]
+datasetIdentifiers: "species_id (integer)"
+idPattern: ""
+idExample: ""
+idResolver: ""
+persistentIDs: ""
+taxonomicCoverage: ["algae"]
+knownGaps: ""
+sourceCategory: ["curated authority", "nomenclator"]
+authoritativeFor: ["nomenclature", "status", "classification"]
+externalIDs:
+  wikidata: ""
+  globalNames: 195
+  re3data: ""
+  fairsharing: ""
+distributions:
+  - format: "website"
+    accessPoint: "https://www.algaebase.org/"
+    notes: ""
+publishedIn: []
+aggregatedIn: []
+partOf: []
+host: []
+maintainers: []
+primaryContact: ""

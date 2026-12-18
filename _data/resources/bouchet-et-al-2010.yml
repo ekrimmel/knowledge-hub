@@ -3,9 +3,37 @@ title: Nomenclator of Bivalve Families with a Classification of Bivalve Families
 annotation: Useful for higher taxonomy (down to genus) of bivalves, both fossil and modern.
 creators: P. Bouchet, J.P. Rocroi, et al.
 publication_date: 2010
-access_url: 
-access_date: 2025-07-09
-last_modified_at: 2025-07-09
-resource_type: publication
-license: 
+access_url:
+access_date:
+last_modified_at: 2026-12-17
+resource_type: taxonomic resource
+license:
+citation: Bouchet et al. (2010)
 topics: [taxonomy]
+datasetStatus: ""
+accessibility: ""
+datasetScope: ["fossil", "modern"]
+datasetIdentifiers: ""
+idPattern: ""
+idExample: ""
+idResolver: ""
+persistentIDs: ""
+taxonomicCoverage: ["Mollusca"]
+knownGaps: "Bivalves only."
+sourceCategory: ["nomenclator", "curated authority"]
+authoritativeFor: ["nomenclature", "status", "classification"]
+externalIDs:
+  wikidata: ""
+  globalNames:
+  re3data: ""
+  fairsharing: ""
+distributions:
+  - format: "print publication"
+    accessPoint: "https://doi.org/10.4002/040.052.0201"
+    notes: ""
+publishedIn: []
+aggregatedIn: []
+partOf: []
+host: []
+maintainers: []
+primaryContact: ""

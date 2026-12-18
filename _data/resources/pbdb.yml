@@ -5,9 +5,10 @@ creators:
 publication_date:
 access_url: https://paleobiodb.org
 access_date:
-last_modified_at: 2026-10-26
+last_modified_at: 2026-12-17
 resource_type: taxonomic resource
 license: CC BY 4.0
+citation: PBDB
 topics: [taxonomy, pbdb]
 datasetStatus: "active"
 accessibility: "public"
@@ -17,12 +18,12 @@ idPattern: "urn:lsid:paleobiodb.org:txn:{id}"
 idExample: "urn:lsid:paleobiodb.org:txn:52775"
 idResolver: "https://paleobiodb.org/classic/basicTaxonInfo?taxon_no={id}"
 persistentIDs: "yes"
-taxonomicCoverage: ["all"]
+taxonomicCoverage: ["all", "ichnotaxa"]
 knownGaps: "Includes all taxonomic opinions entered; contributors don't verify sources."
 sourceCategory: ["aggregator"]
 authoritativeFor: ["status", "classification", "identifiers"]
 externalIDs:
-  wikidata: ""
+  wikidata: "Q17073815"
   globalNames: 172
   re3data: ""
   fairsharing: ""

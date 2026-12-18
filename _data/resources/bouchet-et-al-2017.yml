@@ -3,9 +3,37 @@ title: Revised Classification, Nomenclator and Typification of Gastropod and Mon
 annotation: Useful for higher taxonomy (down to genus) of gastropods, both fossil and modern.
 creators: P. Bouchet, J.P. Rocroi, et al.
 publication_date: 2017
-access_url: 
-access_date: 2025-07-09
-last_modified_at: 2025-07-09
-resource_type: publication
-license: 
+access_url:
+access_date:
+last_modified_at: 2026-12-17
+resource_type: taxonomic resource
+license:
+citation: Bouchet et al. (2017)
 topics: [taxonomy]
+datasetStatus: ""
+accessibility: ""
+datasetScope: ["fossil", "modern"]
+datasetIdentifiers: ""
+idPattern: ""
+idExample: ""
+idResolver: ""
+persistentIDs: ""
+taxonomicCoverage: ["Mollusca"]
+knownGaps: "Gastropods and monoplacophorans only."
+sourceCategory: ["nomenclator", "curated authority"]
+authoritativeFor: ["nomenclature", "status", "classification"]
+externalIDs:
+  wikidata: ""
+  globalNames:
+  re3data: ""
+  fairsharing: ""
+distributions:
+  - format: "print publication"
+    accessPoint: "https://doi.org/10.4002/040.061.0201"
+    notes: ""
+publishedIn: []
+aggregatedIn: []
+partOf: []
+host: []
+maintainers: []
+primaryContact: ""

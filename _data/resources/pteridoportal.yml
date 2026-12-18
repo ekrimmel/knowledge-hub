@@ -1,11 +1,39 @@
-doi: 
+doi:
 title: Pteridophyte Collections Consortium Taxonomic Dictionary
-annotation: Relevant for pteridophytes, both extinct and extant. Symbiota portal and associated taxonomic dictionary were orginally created for the Pteridophyte Thematic Collections Network. 
-creators: 
-publication_date: 
+annotation: Relevant for pteridophytes, both extinct and extant. Symbiota portal and associated taxonomic dictionary were originally created for the Pteridophyte Thematic Collections Network.
+creators:
+publication_date:
 access_url: https://pteridoportal.org/portal/taxa/taxonomy/taxonomydynamicdisplay.php
-access_date: 2025-07-09
-last_modified_at: 2025-10-08
-resource_type: website
-license: 
+access_date:
+last_modified_at: 2026-12-17
+resource_type: taxonomic resource
+license:
+citation: Pteridophyte Collections Consortium Taxonomic Dictionary
 topics: [taxonomy, symbiota]
+datasetStatus: ""
+accessibility: "public"
+datasetScope: ["fossil", "modern"]
+datasetIdentifiers: ""
+idPattern: ""
+idExample: ""
+idResolver: ""
+persistentIDs: ""
+taxonomicCoverage: ["Plantae"]
+knownGaps: "Pteridophytes only."
+sourceCategory: ["curated authority"]
+authoritativeFor: []
+externalIDs:
+  wikidata: ""
+  globalNames:
+  re3data: ""
+  fairsharing: ""
+distributions:
+  - format: "website"
+    accessPoint: "https://pteridoportal.org/portal/taxa/taxonomy/taxonomydynamicdisplay.php"
+    notes: ""
+publishedIn: []
+aggregatedIn: []
+partOf: []
+host: []
+maintainers: []
+primaryContact: ""

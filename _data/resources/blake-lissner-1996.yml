@@ -1,11 +1,39 @@
-doi: 
+doi:
 title: Taxonomic atlas of the benthic fauna of the Santa Maria Basin and western Santa Barbara Channel
-annotation: Useful for the identification of Pliocene-Pleistocene marine invertebrates from western North America, particularly groups (bryozoa, polychaetes, decapods) not well documented elsewhere, especially in fossil literature. 
+annotation: Useful for the identification of Pliocene-Pleistocene marine invertebrates from western North America, particularly groups (bryozoa, polychaetes, decapods) not well documented elsewhere, especially in fossil literature.
 creators: James A. Blake, Andrew L. Lissner
 publication_date: 1996
 access_url: https://catalog.hathitrust.org/Record/009865417
-access_date: 2025-07-09
-last_modified_at: 2025-07-09
-resource_type:  publication
-license: 
+access_date:
+last_modified_at: 2026-12-17
+resource_type: taxonomic resource
+license:
+citation: Blake and Lissner (1996)
 topics: [taxonomy]
+datasetStatus: ""
+accessibility: ""
+datasetScope: ["fossil", "modern"]
+datasetIdentifiers: ""
+idPattern: ""
+idExample: ""
+idResolver: ""
+persistentIDs: ""
+taxonomicCoverage: ["Arthropoda", "Bryozoa", "Annelida"]
+knownGaps: ""
+sourceCategory: ["curated authority"]
+authoritativeFor: []
+externalIDs:
+  wikidata: ""
+  globalNames:
+  re3data: ""
+  fairsharing: ""
+distributions:
+  - format: "print publication"
+    accessPoint: "https://catalog.hathitrust.org/Record/009865417"
+    notes: ""
+publishedIn: []
+aggregatedIn: []
+partOf: []
+host: []
+maintainers: []
+primaryContact: ""

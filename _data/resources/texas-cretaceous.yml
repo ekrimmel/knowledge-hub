@@ -1,11 +1,39 @@
-doi: 
+doi:
 title: Texas Cretaceous series
 annotation: Useful for the identification of Western Interior Cretaceous mollusks down to species. Some higher taxonomy is outdated.
 creators: Houston Gem and Mineral Society
-publication_date: 
+publication_date:
 access_url: https://hgms.org/publications/paleo-books/
-access_date: 2025-07-09
-last_modified_at: 2025-07-09
-resource_type:  publication
-license: 
+access_date:
+last_modified_at: 2026-12-17
+resource_type: taxonomic resource
+license:
+citation: Texas Cretaceous series
 topics: [taxonomy]
+datasetStatus: ""
+accessibility: ""
+datasetScope: ["fossil"]
+datasetIdentifiers: ""
+idPattern: ""
+idExample: ""
+idResolver: ""
+persistentIDs: ""
+taxonomicCoverage: ["Mollusca"]
+knownGaps: "Some higher taxonomy is outdated."
+sourceCategory: ["curated authority"]
+authoritativeFor: []
+externalIDs:
+  wikidata: ""
+  globalNames:
+  re3data: ""
+  fairsharing: ""
+distributions:
+  - format: "print publication"
+    accessPoint: "https://hgms.org/publications/paleo-books/"
+    notes: ""
+publishedIn: []
+aggregatedIn: []
+partOf: []
+host: []
+maintainers: []
+primaryContact: ""

@@ -1,11 +1,39 @@
-doi: 
+doi:
 title: Index of generic names of fossil plants, 1979-2000
-annotation: 'Multi-volume work published by the U.S. Geological Survey from 1820 to 2000. Useful for information about genus and taxa authorship. This volume is also known as Fossilium Catalogus II: Plantae, and does not appear to be digitally accessible.'
-creators: 
+annotation: "Multi-volume work published by the U.S. Geological Survey from 1970 to 2003, indexing names from 1820 to 2000. Useful for information about genus and taxa authorship. This volume is also known as Fossilium Catalogus II: Plantae, and does not appear to be digitally accessible."
+creators:
 publication_date: 2003
-access_url: 
-access_date: 2025-07-09
-last_modified_at: 2025-07-09
-resource_type:  publication
-license: 
+access_url:
+access_date:
+last_modified_at: 2026-12-17
+resource_type: taxonomic resource
+license:
+citation: Index of generic names of fossil plants, 1979-2000
 topics: [taxonomy]
+datasetStatus: ""
+accessibility: ""
+datasetScope: ["fossil"]
+datasetIdentifiers: ""
+idPattern: ""
+idExample: ""
+idResolver: ""
+persistentIDs: ""
+taxonomicCoverage: ["Plantae"]
+knownGaps: ""
+sourceCategory: ["nomenclator"]
+authoritativeFor: ["nomenclature"]
+externalIDs:
+  wikidata: ""
+  globalNames:
+  re3data: ""
+  fairsharing: ""
+distributions:
+  - format: "print publication"
+    accessPoint: ""
+    notes: ""
+publishedIn: []
+aggregatedIn: []
+partOf: []
+host: ["usgs"]
+maintainers: []
+primaryContact: ""

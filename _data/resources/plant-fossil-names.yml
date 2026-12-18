@@ -1,11 +1,39 @@
-doi: 
-title: Plant Fossil Names
+doi:
+title: Plant Fossil Names Registry (PFNR)
 annotation: Useful for discovering names at all taxonomic levels. Includes mainly newer published names and older names mentioned in taxonomic discussions. There are still many missing taxonomic classifications.
-creators: 
-publication_date: 
+creators:
+publication_date:
 access_url: https://www.plantfossilnames.org/
-access_date: 2025-07-09
-last_modified_at: 2025-07-09
-resource_type:  website
-license: 
+access_date:
+last_modified_at: 2026-12-17
+resource_type: taxonomic resource
+license:
+citation: PFNR
 topics: [taxonomy]
+datasetStatus: ""
+accessibility: "public"
+datasetScope: ["fossil"]
+datasetIdentifiers: ""
+idPattern: ""
+idExample: ""
+idResolver: ""
+persistentIDs: ""
+taxonomicCoverage: ["Plantae"]
+knownGaps: "Excludes fossil diatoms and fossil fungi. Mainly newer names; many older names are missing."
+sourceCategory: ["nomenclator"]
+authoritativeFor: ["nomenclature"]
+externalIDs:
+  wikidata: ""
+  globalNames:
+  re3data: ""
+  fairsharing: ""
+distributions:
+  - format: "website"
+    accessPoint: "https://www.plantfossilnames.org/"
+    notes: "Registering names requires a free account."
+publishedIn: []
+aggregatedIn: []
+partOf: []
+host: ["national-museum-prague"]
+maintainers: []
+primaryContact: "PFNR@nm.cz"

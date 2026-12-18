@@ -1,11 +1,39 @@
-doi: 
+doi:
 title: Mikko’s Phylogeny Archive
 annotation: Useful as an exploratory resource for higher taxonomy of all chordates.
 creators: Mikko Haaramo
-publication_date: 
+publication_date:
 access_url: https://www.mv.helsinki.fi/home/mhaaramo/
-access_date: 2025-07-09
-last_modified_at: 2025-07-09
-resource_type: website
-license: 
+access_date:
+last_modified_at: 2026-12-17
+resource_type: taxonomic resource
+license:
+citation: Mikko’s Phylogeny Archive
 topics: [taxonomy]
+datasetStatus: ""
+accessibility: "public"
+datasetScope: ["fossil", "modern"]
+datasetIdentifiers: ""
+idPattern: ""
+idExample: ""
+idResolver: ""
+persistentIDs: ""
+taxonomicCoverage: ["Vertebrata"]
+knownGaps: ""
+sourceCategory: ["aggregator"]
+authoritativeFor: []
+externalIDs:
+  wikidata: ""
+  globalNames:
+  re3data: ""
+  fairsharing: ""
+distributions:
+  - format: "website"
+    accessPoint: "https://www.mv.helsinki.fi/home/mhaaramo/"
+    notes: ""
+publishedIn: []
+aggregatedIn: []
+partOf: []
+host: []
+maintainers: []
+primaryContact: ""

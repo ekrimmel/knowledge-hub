@@ -1,11 +1,39 @@
-doi: 
+doi:
 title: The Bryophyte Nomenclator
 annotation: Comprehensive classification for bryophyte names. Includes hornworts, liverworts, and mosses. Focus is on modern taxa.
-creators: 
-publication_date: 
+creators:
+publication_date:
 access_url: https://www.bryonames.org/
-access_date: 2025-07-09
-last_modified_at: 2025-07-09
-resource_type: website
-license: 
+access_date:
+last_modified_at: 2026-12-17
+resource_type: taxonomic resource
+license:
+citation: The Bryophyte Nomenclator
 topics: [taxonomy]
+datasetStatus: ""
+accessibility: "public"
+datasetScope: ["modern"]
+datasetIdentifiers: ""
+idPattern: ""
+idExample: ""
+idResolver: ""
+persistentIDs: ""
+taxonomicCoverage: ["Plantae"]
+knownGaps: "Bryophytes only."
+sourceCategory: ["nomenclator"]
+authoritativeFor: ["nomenclature"]
+externalIDs:
+  wikidata: ""
+  globalNames:
+  re3data: ""
+  fairsharing: ""
+distributions:
+  - format: "website"
+    accessPoint: "https://www.bryonames.org/"
+    notes: ""
+publishedIn: []
+aggregatedIn: []
+partOf: []
+host: []
+maintainers: []
+primaryContact: ""

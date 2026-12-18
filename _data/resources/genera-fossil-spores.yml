@@ -1,11 +1,39 @@
-doi: 
+doi:
 title: Genera File of Fossil Spores
-annotation: Useful for information about genus and taxa authors of fossil pollen and spores. Compiled by Jansonius & Hills (1976–2002) and not somewhat outdated.
+annotation: Useful for information about genus and taxa authors of fossil pollen and spores. Compiled by Jansonius & Hills (1976–2002) and now somewhat outdated.
 creators: Jansonius, Hills
-publication_date: 
-access_url: 
-access_date: 2025-07-09
-last_modified_at: 2025-07-09
-resource_type:  publication
-license: 
+publication_date:
+access_url:
+access_date:
+last_modified_at: 2026-12-17
+resource_type: taxonomic resource
+license:
+citation: Jansonius and Hills (1976–2002)
 topics: [taxonomy]
+datasetStatus: ""
+accessibility: ""
+datasetScope: ["fossil"]
+datasetIdentifiers: ""
+idPattern: ""
+idExample: ""
+idResolver: ""
+persistentIDs: ""
+taxonomicCoverage: ["Plantae"]
+knownGaps: "Fossil pollen and spores only."
+sourceCategory: ["nomenclator"]
+authoritativeFor: ["nomenclature"]
+externalIDs:
+  wikidata: ""
+  globalNames:
+  re3data: ""
+  fairsharing: ""
+distributions:
+  - format: "print publication"
+    accessPoint: ""
+    notes: ""
+publishedIn: []
+aggregatedIn: []
+partOf: []
+host: []
+maintainers: []
+primaryContact: ""

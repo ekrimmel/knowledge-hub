@@ -5,9 +5,10 @@ creators: Flanders Marine Institute (VLIZ)
 publication_date:
 access_url: https://www.marinespecies.org
 access_date:
-last_modified_at: 2026-10-26
+last_modified_at: 2026-12-17
 resource_type: taxonomic resource
 license: CC BY 4.0
+citation: WoRMS
 topics: [taxonomy]
 datasetStatus: "active"
 accessibility: "public"
@@ -19,10 +20,10 @@ idResolver: "https://www.marinespecies.org/aphia.php?p=taxdetails&id={id}"
 persistentIDs: "yes"
 taxonomicCoverage: ["all"]
 knownGaps: "Marine scope; non-marine taxa included only for some groups. Fossil coverage depends on each group's editors and is strongest where editors chose to include fossils (e.g., Mollusca, Foraminifera, Echinodermata)."
-sourceCategory: ["aggregator"]
+sourceCategory: ["aggregator", "curated authority"]
 authoritativeFor: ["status", "classification", "identifiers"]
 externalIDs:
-  wikidata: ""
+  wikidata: "Q604063"
   globalNames: 9
   re3data: ""
   fairsharing: ""

@@ -1,11 +1,39 @@
-doi: 
+doi:
 title: Vertebrate Paleontology and Evolution
 annotation: Useful for vertebrate taxa above the species level, particularly as a standard for systematic organization of collections. Book is several decades old though, and becoming a bit out of date.
 creators: Robert L. Carroll
 publication_date: 1988
 access_url: https://archive.org/details/vertebratepaleon0000carr/mode/2up
-access_date: 2025-07-09
-last_modified_at: 2025-07-09
-resource_type: publication
-license: 
+access_date:
+last_modified_at: 2026-12-17
+resource_type: taxonomic resource
+license:
+citation: Carroll (1988)
 topics: [taxonomy]
+datasetStatus: ""
+accessibility: ""
+datasetScope: ["fossil"]
+datasetIdentifiers: ""
+idPattern: ""
+idExample: ""
+idResolver: ""
+persistentIDs: ""
+taxonomicCoverage: ["Vertebrata"]
+knownGaps: "Several decades old."
+sourceCategory: ["curated authority"]
+authoritativeFor: ["classification"]
+externalIDs:
+  wikidata: ""
+  globalNames:
+  re3data: ""
+  fairsharing: ""
+distributions:
+  - format: "print publication"
+    accessPoint: "https://archive.org/details/vertebratepaleon0000carr/mode/2up"
+    notes: ""
+publishedIn: []
+aggregatedIn: []
+partOf: []
+host: []
+maintainers: []
+primaryContact: ""

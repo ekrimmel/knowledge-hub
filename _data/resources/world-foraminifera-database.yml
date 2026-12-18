@@ -5,9 +5,9 @@ creators: Hayward B.W., Le Coze F., Vachard D., Gross O.
 publication_date:
 access_url: https://www.marinespecies.org/foraminifera
 access_date:
-last_modified_at: 2026-10-26
+last_modified_at: 2026-12-17
 resource_type: taxonomic resource
-license:
+license: CC BY 4.0
 citation: World Foraminifera Database
 topics: [taxonomy]
 datasetStatus: "active"
@@ -15,7 +15,7 @@ accessibility: "public"
 datasetScope: ["fossil", "modern"]
 datasetIdentifiers: "AphiaID (issued by WoRMS)"
 idPattern: "urn:lsid:marinespecies.org:taxname:{id}"
-idExample: ""
+idExample: "urn:lsid:marinespecies.org:taxname:1410"
 idResolver: "https://www.marinespecies.org/aphia.php?p=taxdetails&id={id}"
 persistentIDs: "yes"
 taxonomicCoverage: ["Foraminifera"]

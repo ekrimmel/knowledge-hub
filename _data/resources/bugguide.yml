@@ -1,11 +1,39 @@
-doi: 
+doi:
 title: BugGuide
 annotation: Can be useful for insects, though the focus is on modern species.
-creators: 
-publication_date: 
+creators:
+publication_date:
 access_url: https://bugguide.net/node/view/15740
-access_date: 2025-07-09
-last_modified_at: 2025-07-09
-resource_type: 
-license: 
+access_date:
+last_modified_at: 2026-12-17
+resource_type: taxonomic resource
+license:
+citation: BugGuide
 topics: [taxonomy]
+datasetStatus: ""
+accessibility: "public"
+datasetScope: ["modern"]
+datasetIdentifiers: ""
+idPattern: ""
+idExample: ""
+idResolver: ""
+persistentIDs: ""
+taxonomicCoverage: ["Arthropoda"]
+knownGaps: ""
+sourceCategory: ["curated authority"]
+authoritativeFor: []
+externalIDs:
+  wikidata: ""
+  globalNames:
+  re3data: ""
+  fairsharing: ""
+distributions:
+  - format: "website"
+    accessPoint: "https://bugguide.net/node/view/15740"
+    notes: ""
+publishedIn: []
+aggregatedIn: []
+partOf: []
+host: []
+maintainers: []
+primaryContact: ""

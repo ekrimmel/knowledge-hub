@@ -1,11 +1,39 @@
-doi: 
+doi:
 title: Species Fungorum
 annotation: Provides information on the current consensus on the fungal taxonomic hierarchy down to genus. Useful for yeasts, lichens, chromistan fungal analogues, protozoan fungal analogues and fossil forms at all ranks.
-creators: 
-publication_date: 
+creators:
+publication_date:
 access_url: https://speciesfungorum.org/Names/fundic.asp
-access_date: 2025-07-09
-last_modified_at: 2025-07-09
-resource_type: website
-license: 
+access_date:
+last_modified_at: 2026-12-17
+resource_type: taxonomic resource
+license:
+citation: Species Fungorum
 topics: [taxonomy]
+datasetStatus: ""
+accessibility: "public"
+datasetScope: ["fossil", "modern"]
+datasetIdentifiers: ""
+idPattern: ""
+idExample: ""
+idResolver: ""
+persistentIDs: ""
+taxonomicCoverage: ["Fungi"]
+knownGaps: ""
+sourceCategory: ["curated authority"]
+authoritativeFor: ["status", "classification"]
+externalIDs:
+  wikidata: ""
+  globalNames: 5
+  re3data: ""
+  fairsharing: ""
+distributions:
+  - format: "website"
+    accessPoint: "https://speciesfungorum.org/Names/fundic.asp"
+    notes: ""
+publishedIn: []
+aggregatedIn: []
+partOf: []
+host: ["royal-botanic-gardens-kew"]
+maintainers: []
+primaryContact: ""

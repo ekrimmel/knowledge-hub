@@ -1,11 +1,39 @@
-doi: 
+doi:
 title: A Guide to the Fossil Footprints of the World
 annotation: Useful for determining ichnotaxonomy of fossil tracks and trackways, as well as the higher taxonomy of the possible track maker. This is a fairly general book, meant for a broad public audience rather than a scientific one. However, it does contain references to other manuscripts, which can then be used for deeper research.
 creators: Martin Lockley, Judy Peterson
 publication_date: 2003
 access_url: https://openlibrary.org/books/OL8561876M/A_Guide_to_the_Fossil_Footprints_of_the_World
-access_date: 2025-07-09
-last_modified_at: 2025-07-09
-resource_type: publication
-license: 
+access_date:
+last_modified_at: 2026-12-17
+resource_type: taxonomic resource
+license:
+citation: Lockley and Peterson (2003)
 topics: [taxonomy]
+datasetStatus: ""
+accessibility: ""
+datasetScope: ["fossil"]
+datasetIdentifiers: ""
+idPattern: ""
+idExample: ""
+idResolver: ""
+persistentIDs: ""
+taxonomicCoverage: ["ichnotaxa"]
+knownGaps: ""
+sourceCategory: ["curated authority"]
+authoritativeFor: []
+externalIDs:
+  wikidata: ""
+  globalNames:
+  re3data: ""
+  fairsharing: ""
+distributions:
+  - format: "print publication"
+    accessPoint: "https://openlibrary.org/books/OL8561876M/A_Guide_to_the_Fossil_Footprints_of_the_World"
+    notes: ""
+publishedIn: []
+aggregatedIn: []
+partOf: []
+host: []
+maintainers: []
+primaryContact: ""

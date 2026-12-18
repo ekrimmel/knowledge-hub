@@ -1,11 +1,39 @@
-doi: 
+doi:
 title: Encyclopedia of Life (EOL)
 annotation: Information about species. Mostly for extant vertebrates but does include some extinct taxa.
-creators: 
-publication_date: 
+creators:
+publication_date:
 access_url: https://eol.org/
-access_date: 2025-07-09
-last_modified_at: 2025-07-09
-resource_type: website
-license: 
+access_date:
+last_modified_at: 2026-12-17
+resource_type: taxonomic resource
+license:
+citation: EOL
 topics: [taxonomy]
+datasetStatus: ""
+accessibility: "public"
+datasetScope: ["fossil", "modern"]
+datasetIdentifiers: ""
+idPattern: ""
+idExample: ""
+idResolver: ""
+persistentIDs: ""
+taxonomicCoverage: ["all"]
+knownGaps: "Mostly extant vertebrates."
+sourceCategory: ["aggregator"]
+authoritativeFor: []
+externalIDs:
+  wikidata: ""
+  globalNames: 12
+  re3data: ""
+  fairsharing: ""
+distributions:
+  - format: "website"
+    accessPoint: "https://eol.org/"
+    notes: ""
+publishedIn: []
+aggregatedIn: []
+partOf: []
+host: []
+maintainers: []
+primaryContact: ""

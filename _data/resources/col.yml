@@ -1,11 +1,39 @@
-doi: 
-title: Catalogue of Life
+doi:
+title: Catalogue of Life (COL)
 annotation: The Catalogue of Life (COL) publishes two releases. The Base Release (this resource) assembles non-overlapping, expert-curated global checklists. See also the COL eXtended Release (COL XR), which builds on the Base Release by adding names, authorships, references, vernacular names, and molecular identifiers (BINs, OTUs) from more than 60,000 overlapping checklists and digitized literature in ChecklistBank, and higher taxonomy in selected groups with gaps. Both releases come out monthly; monthly changes accumulate into an annual version with long-term support.
-creators: 
-publication_date: 
+creators:
+publication_date:
 access_url: https://www.catalogueoflife.org/
-access_date: 2025-07-09
-last_modified_at: 2025-07-09
-resource_type: website
-license: 
+access_date:
+last_modified_at: 2026-12-17
+resource_type: taxonomic resource
+license:
+citation: COL
 topics: [taxonomy, catalogue of life]
+datasetStatus: ""
+accessibility: "public"
+datasetScope: ["fossil", "modern"]
+datasetIdentifiers: ""
+idPattern: ""
+idExample: ""
+idResolver: ""
+persistentIDs: ""
+taxonomicCoverage: ["all"]
+knownGaps: ""
+sourceCategory: ["aggregator", "curated authority"]
+authoritativeFor: ["status", "classification", "identifiers"]
+externalIDs:
+  wikidata: ""
+  globalNames: 1
+  re3data: ""
+  fairsharing: ""
+distributions:
+  - format: "website"
+    accessPoint: "https://www.catalogueoflife.org/"
+    notes: ""
+publishedIn: []
+aggregatedIn: []
+partOf: []
+host: ["col-secretariat"]
+maintainers: []
+primaryContact: ""

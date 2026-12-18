@@ -1,11 +1,39 @@
 doi: https://doi.org/10.3133/b1517
 title: Index of generic names of fossil plants, 1974-1978
-annotation: Multi-volume work published by the U.S. Geological Survey from 1820 to 2000. Useful for information about genus and taxa authorship.
-creators: 
+annotation: Multi-volume work published by the U.S. Geological Survey from 1970 to 2003, indexing names from 1820 to 2000. Useful for information about genus and taxa authorship.
+creators:
 publication_date: 1982
-access_url: 
-access_date: 2025-07-09
-last_modified_at: 2025-07-09
-resource_type:  publication
-license: 
+access_url:
+access_date:
+last_modified_at: 2026-12-17
+resource_type: taxonomic resource
+license:
+citation: Index of generic names of fossil plants, 1974-1978
 topics: [taxonomy]
+datasetStatus: ""
+accessibility: "public"
+datasetScope: ["fossil"]
+datasetIdentifiers: ""
+idPattern: ""
+idExample: ""
+idResolver: ""
+persistentIDs: ""
+taxonomicCoverage: ["Plantae"]
+knownGaps: ""
+sourceCategory: ["nomenclator"]
+authoritativeFor: ["nomenclature"]
+externalIDs:
+  wikidata: ""
+  globalNames:
+  re3data: ""
+  fairsharing: ""
+distributions:
+  - format: "PDF"
+    accessPoint: "https://doi.org/10.3133/b1517"
+    notes: ""
+publishedIn: []
+aggregatedIn: []
+partOf: []
+host: ["usgs"]
+maintainers: []
+primaryContact: ""

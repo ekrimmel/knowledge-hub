@@ -5,9 +5,10 @@ creators: University of Kansas Paleontological Institute
 publication_date:
 access_url: https://journals.ku.edu/InvertebratePaleo
 access_date:
-last_modified_at: 2026-10-26
+last_modified_at: 2026-12-17
 resource_type: taxonomic resource
 license: CC BY 4.0 (treatise.geolex.org); printed volumes all rights reserved
+citation: Treatise on Invertebrate Paleontology
 topics: [taxonomy]
 datasetStatus: "active"
 accessibility: "public"
@@ -17,12 +18,12 @@ idPattern: ""
 idExample: ""
 idResolver: ""
 persistentIDs: "no"
-taxonomicCoverage: ["Foraminifera", "Porifera", "Cnidaria", "Bryozoa", "Brachiopoda", "Mollusca", "Arthropoda", "Echinodermata", "Graptolithina"]
+taxonomicCoverage: ["Foraminifera", "Porifera", "Cnidaria", "Bryozoa", "Brachiopoda", "Mollusca", "Arthropoda", "Echinodermata", "Graptolithina", "ichnotaxa"]
 knownGaps: "Classification to genus level only. Parts J (Gastropoda, in part) and M (Coleoidea) were never published. Many parts date from the 1950s–1960s and have not been revised."
 sourceCategory: ["nomenclator", "curated authority"]
 authoritativeFor: ["nomenclature", "status", "classification"]
 externalIDs:
-  wikidata: ""
+  wikidata: "Q7836881"
   globalNames:
   re3data: ""
   fairsharing: ""

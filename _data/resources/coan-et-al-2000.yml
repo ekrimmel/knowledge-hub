@@ -1,11 +1,39 @@
-doi: 
+doi:
 title: Bivalve seashells of western North America
-annotation: Useful for the identification of Pliocene-Pleistocene marine bivalves from Arctic Alaska to Baja California. 
+annotation: Useful for the identification of Pliocene-Pleistocene marine bivalves from Arctic Alaska to Baja California.
 creators: Eugene V. Coan, Paul Valentich-Scott, Frank R. Bernard
 publication_date: 2000-05
 access_url: https://www.researchgate.net/publication/256082162_Bivalve_seashells_of_western_North_America_Marine_mollusks_from_Arctic_Alaska_to_Baja_California
-access_date: 2025-07-09
-last_modified_at: 2025-07-09
-resource_type:  publication
-license: 
+access_date:
+last_modified_at: 2026-12-17
+resource_type: taxonomic resource
+license:
+citation: Coan et al. (2000)
 topics: [taxonomy]
+datasetStatus: ""
+accessibility: ""
+datasetScope: ["fossil", "modern"]
+datasetIdentifiers: ""
+idPattern: ""
+idExample: ""
+idResolver: ""
+persistentIDs: ""
+taxonomicCoverage: ["Mollusca"]
+knownGaps: "Bivalves only, from Arctic Alaska to Baja California."
+sourceCategory: ["curated authority"]
+authoritativeFor: []
+externalIDs:
+  wikidata: ""
+  globalNames:
+  re3data: ""
+  fairsharing: ""
+distributions:
+  - format: "print publication"
+    accessPoint: "https://www.researchgate.net/publication/256082162_Bivalve_seashells_of_western_North_America_Marine_mollusks_from_Arctic_Alaska_to_Baja_California"
+    notes: ""
+publishedIn: []
+aggregatedIn: []
+partOf: []
+host: []
+maintainers: []
+primaryContact: ""

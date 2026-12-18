@@ -1,11 +1,39 @@
-doi: 
-title: Foraminifera Database
+doi:
+title: Foraminifera.eu Database
 annotation: Useful for looking up species level to higher taxonomy. Limited to foraminifera, including some not listed in other databases. Good images.
-creators: 
-publication_date: 
-access_url: https://www.foraminifera.eu/queryrw.php
-access_date: 2025-07-09
-last_modified_at: 2025-07-09
-resource_type: 
-license: 
+creators:
+publication_date:
+access_url: https://foraminifera.eu/
+access_date:
+last_modified_at: 2026-12-17
+resource_type: taxonomic resource
+license:
+citation: Foraminifera.eu Database
 topics: [taxonomy]
+datasetStatus: ""
+accessibility: "public"
+datasetScope: ["fossil", "modern"]
+datasetIdentifiers: ""
+idPattern: ""
+idExample: ""
+idResolver: ""
+persistentIDs: ""
+taxonomicCoverage: ["Foraminifera"]
+knownGaps: ""
+sourceCategory: ["curated authority"]
+authoritativeFor: []
+externalIDs:
+  wikidata: ""
+  globalNames:
+  re3data: ""
+  fairsharing: ""
+distributions:
+  - format: "website"
+    accessPoint: "https://foraminifera.eu/querydb.php"
+    notes: ""
+publishedIn: []
+aggregatedIn: []
+partOf: []
+host: []
+maintainers: []
+primaryContact: ""

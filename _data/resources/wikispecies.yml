@@ -5,9 +5,10 @@ creators: Wikimedia Foundation
 publication_date:
 access_url: https://species.wikimedia.org
 access_date:
-last_modified_at: 2026-10-26
+last_modified_at: 2026-12-17
 resource_type: taxonomic resource
 license: CC BY-SA 4.0 (text)
+citation: Wikispecies
 topics: [taxonomy]
 datasetStatus: "active"
 accessibility: "public"
@@ -22,7 +23,7 @@ knownGaps: "Coverage and accuracy depend on volunteer interest; fossil groups ar
 sourceCategory: ["aggregator"]
 authoritativeFor: []
 externalIDs:
-  wikidata: ""
+  wikidata: "Q13679"
   globalNames: 2
   re3data: ""
   fairsharing: ""

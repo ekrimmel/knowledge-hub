@@ -3,9 +3,37 @@ title: The Origin and Evolution of Mammals
 annotation: Useful for fossil mammalian taxonomy. Slightly out of date, but can be used in conjunction with other books/resources.
 creators: T. S. Kemp
 publication_date: 2004
-access_url: 
-access_date: 2025-07-09
-last_modified_at: 2025-07-09
-resource_type: publication
-license: 
+access_url:
+access_date:
+last_modified_at: 2026-12-17
+resource_type: taxonomic resource
+license:
+citation: Kemp (2004)
 topics: [taxonomy]
+datasetStatus: ""
+accessibility: ""
+datasetScope: ["fossil"]
+datasetIdentifiers: ""
+idPattern: ""
+idExample: ""
+idResolver: ""
+persistentIDs: ""
+taxonomicCoverage: ["Vertebrata"]
+knownGaps: "Mammals only."
+sourceCategory: ["curated authority"]
+authoritativeFor: ["classification"]
+externalIDs:
+  wikidata: ""
+  globalNames:
+  re3data: ""
+  fairsharing: ""
+distributions:
+  - format: "print publication"
+    accessPoint: "https://doi.org/10.1093/oso/9780198507604.001.0001"
+    notes: ""
+publishedIn: []
+aggregatedIn: []
+partOf: []
+host: []
+maintainers: []
+primaryContact: ""

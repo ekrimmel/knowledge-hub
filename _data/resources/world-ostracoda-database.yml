@@ -1,11 +1,11 @@
-doi: http://doi.org/10.14284/364
+doi: https://doi.org/10.14284/364
 title: World Ostracoda Database (WoRMS Ostracoda)
 annotation: A global checklist of Ostracoda (recent and fossil), compiled by taxonomic experts and including literature references and descriptions of taxa. Editors curate it on the Aphia platform, and WoRMS aggregates it.
 creators: Brandao S. N., Antonietto L. S., Carvalho A. B. G. D., Pereira J. S., Pereira S. G. G., Praxedes R. A., Sa H. A. B., Sabater L. M.
 publication_date:
 access_url: https://www.marinespecies.org/ostracoda
 access_date:
-last_modified_at: 2026-10-26
+last_modified_at: 2026-12-17
 resource_type: taxonomic resource
 license: CC BY 4.0
 citation: World Ostracoda Database
@@ -15,7 +15,7 @@ accessibility: "public"
 datasetScope: ["fossil", "modern"]
 datasetIdentifiers: "AphiaID (issued by WoRMS)"
 idPattern: "urn:lsid:marinespecies.org:taxname:{id}"
-idExample: ""
+idExample: "urn:lsid:marinespecies.org:taxname:1078"
 idResolver: "https://www.marinespecies.org/aphia.php?p=taxdetails&id={id}"
 persistentIDs: "yes"
 taxonomicCoverage: ["Ostracoda"]

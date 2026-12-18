@@ -1,11 +1,39 @@
-doi: 
+doi:
 title: Biology and evolution of the mollusca
 annotation: Two volumes. Useful reference for mollusks, although books need to be purchased.
 creators: W. F. Ponder, David R. Lindberg, Juliet M. Ponder
 publication_date: 2020
 access_url: https://search.worldcat.org/title/1136398515
-access_date: 2025-07-09
-last_modified_at: 2025-07-09
-resource_type:  publication
-license: 
+access_date:
+last_modified_at: 2026-12-17
+resource_type: taxonomic resource
+license:
+citation: Ponder et al. (2020)
 topics: [taxonomy]
+datasetStatus: ""
+accessibility: ""
+datasetScope: ["fossil", "modern"]
+datasetIdentifiers: ""
+idPattern: ""
+idExample: ""
+idResolver: ""
+persistentIDs: ""
+taxonomicCoverage: ["Mollusca"]
+knownGaps: ""
+sourceCategory: ["curated authority"]
+authoritativeFor: ["classification"]
+externalIDs:
+  wikidata: ""
+  globalNames:
+  re3data: ""
+  fairsharing: ""
+distributions:
+  - format: "print publication"
+    accessPoint: "https://search.worldcat.org/title/1136398515"
+    notes: ""
+publishedIn: []
+aggregatedIn: []
+partOf: []
+host: []
+maintainers: []
+primaryContact: ""

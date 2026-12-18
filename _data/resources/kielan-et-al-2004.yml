@@ -1,11 +1,39 @@
-doi: 
+doi:
 title: 'Mammals from the age of dinosaurs: origins, evolution, and structure'
 annotation: Useful for Mesozoic early mammal taxonomy.
 creators: Zofia Kielan-Jaworowska, Richard L. Cifelli, Zhe-Xi Luo
 publication_date: 2004
 access_url: https://archive.org/details/mammalsfromageof0000kiel
-access_date: 2025-07-09
-last_modified_at: 2025-07-09
-resource_type: publication
-license: 
+access_date:
+last_modified_at: 2026-12-17
+resource_type: taxonomic resource
+license:
+citation: Kielan-Jaworowska et al. (2004)
 topics: [taxonomy]
+datasetStatus: ""
+accessibility: ""
+datasetScope: ["fossil"]
+datasetIdentifiers: ""
+idPattern: ""
+idExample: ""
+idResolver: ""
+persistentIDs: ""
+taxonomicCoverage: ["Vertebrata"]
+knownGaps: "Mesozoic mammals only."
+sourceCategory: ["curated authority"]
+authoritativeFor: ["classification"]
+externalIDs:
+  wikidata: ""
+  globalNames:
+  re3data: ""
+  fairsharing: ""
+distributions:
+  - format: "print publication"
+    accessPoint: "https://archive.org/details/mammalsfromageof0000kiel"
+    notes: ""
+publishedIn: []
+aggregatedIn: []
+partOf: []
+host: []
+maintainers: []
+primaryContact: ""

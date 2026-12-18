@@ -1,9 +1,39 @@
-doi: 
+doi:
 title: Bivalve seashells of tropical west America
-annotation: Useful for the identification of Pliocene-Pleistocene marine bivalves from Baja California to Peru. 
+annotation: Useful for the identification of Pliocene-Pleistocene marine bivalves from Baja California to Peru.
 creators: Eugene V. Coan, Paul Valentich-Scott
 publication_date: 2012-02
 access_url: https://www.researchgate.net/publication/256082346_Bivalve_seashells_of_tropical_west_America_Marine_bivalve_mollusks_from_Baja_California_to_Peru
-resource_type:  publication
-license: 
+access_date:
+last_modified_at: 2026-12-17
+resource_type: taxonomic resource
+license:
+citation: Coan and Valentich-Scott (2012)
 topics: [taxonomy]
+datasetStatus: ""
+accessibility: ""
+datasetScope: ["fossil", "modern"]
+datasetIdentifiers: ""
+idPattern: ""
+idExample: ""
+idResolver: ""
+persistentIDs: ""
+taxonomicCoverage: ["Mollusca"]
+knownGaps: "Bivalves only, from Baja California to Peru."
+sourceCategory: ["curated authority"]
+authoritativeFor: []
+externalIDs:
+  wikidata: ""
+  globalNames:
+  re3data: ""
+  fairsharing: ""
+distributions:
+  - format: "print publication"
+    accessPoint: "https://www.researchgate.net/publication/256082346_Bivalve_seashells_of_tropical_west_America_Marine_bivalve_mollusks_from_Baja_California_to_Peru"
+    notes: ""
+publishedIn: []
+aggregatedIn: []
+partOf: []
+host: []
+maintainers: []
+primaryContact: ""
