@@ -96,6 +96,37 @@ div.archive__item-excerpt { margin: 0 5%; }
 .tro-sortable[aria-sort="descending"] button::after { content: " \2193"; color: inherit; }
 .taxonomic-overview-root [hidden] { display: none !important; }
 
+// Darwin Core implementation guide (how-to-guides/use-darwin-core). Header colors match
+// the Darwin Core Quick Reference Guide (https://dwc.tdwg.org/terms/): green for classes,
+// blue-gray for terms. See also "TDWG-style definitions" below.
+.dwc-guide { margin-bottom: 2em; }
+.dwc-guide [hidden] { display: none !important; }
+.dwc-guide__search { max-width: 30em; margin-bottom: 0; }
+.dwc-guide__button { font-size: 0.9em; padding: 0.1em 0.7em; border: 1px solid #c4c9cc; border-radius: 4px; color: #414548; background: #fff; cursor: pointer; }
+.dwc-guide__toggle { margin-left: 0.5em; }
+.dwc-guide summary { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem; padding: 0.5rem; color: #000; cursor: pointer; list-style: none; }
+.dwc-guide summary::-webkit-details-marker { display: none; }
+.dwc-guide summary::before { content: "\25B8"; width: 0.8em; }
+.dwc-guide details[open] > summary::before { content: "\25BE"; }
+
+.dwc-guide__class { margin-bottom: 0.5rem; scroll-margin-top: 4em; }
+.dwc-guide__class[open] { margin-bottom: 2.5rem; }
+.dwc-guide__class > summary { background: #dfe5d8; border-bottom: 1px solid #b2b7ad; }
+.dwc-guide__class > summary h3 { font-size: 1.15rem; margin: 0 auto 0 0; padding: 0; border: 0; overflow-wrap: anywhere; }
+.dwc-guide__total { font-size: 0.8rem; color: #3d4144; }
+.dwc-guide__intro { padding: 1rem 0.5rem 0.25rem; }
+.dwc-guide__intro p { margin: 0 0 1rem; }
+
+.dwc-guide__term { margin-bottom: 0.5rem; scroll-margin-top: 4em; }
+.dwc-guide__term[open] { margin-bottom: 1.5rem; }
+.dwc-guide__term > summary { font-size: 1rem; background: #cdd8de; border-bottom: 1px solid #a4adb2; }
+.dwc-guide__name { font-weight: bold; overflow-wrap: anywhere; margin-right: auto; }
+.dwc-guide__badge { font-size: 0.75em; padding: 0.2em 0.6em; border: 1px solid transparent; border-radius: 6px; color: #414548; background: #fff; }
+.dwc-guide__badge--recommended { background: #e3f1e5; border-color: #6fa678; }
+.dwc-guide__badge--recommended-with-paleo-specific-guidance { background: #fdf1d3; border-color: #c9a23c; }
+.dwc-guide__badge--use-another-term { background: #f9e3dc; border-color: #c98a76; }
+.dwc-guide__badge--not-applicable { background: #eceeef; border-color: #9aa2a8; }
+
 // Left navigation bar
 ul.nav__items a { display: inline-block; padding: 0; margin: 0; }
 ul.nav__items li { margin-top: 1rem; margin-bottom: 1rem; }
@@ -267,22 +298,24 @@ span.tooltip { border-bottom: 1px dotted #000; }
 
 .tooltip:hover .tooltiptext { visibility: visible; }
 
-// TDWG-style definitions
-h3.tdwg { width: 100%; font-weight: bold; background-color: #6f777d; color: #fff; padding: 0.5rem; border-bottom: none; margin-bottom: 0; }
-table.tdwg { display: table; width: 100%; border-collapse: collapse; margin-top: 0; }
-table.tdwg th, table.tdwg td { vertical-align: top; padding: 1rem; border-bottom: 1px solid #ccc; }
-table.tdwg th { width: 20%; font-weight: normal; }
+// TDWG-style definitions, based on the Darwin Core Quick Reference Guide
+// (https://dwc.tdwg.org/terms/). Add class "paleo" to a row to mark guidance that does not
+// come from TDWG.
+table.tdwg { display: table; width: 100%; border-collapse: collapse; margin: 0; font-size: 0.9rem; }
+table.tdwg tr:hover { background: none; }
+table.tdwg th, table.tdwg td { vertical-align: top; padding: 0.5rem; border-bottom: 1px solid #dee2e6; overflow-wrap: anywhere; }
+table.tdwg th { width: 8.5em; font-weight: normal; text-align: left; background: none; }
+table.tdwg td p { font-size: 1em; margin: 0 0 0.5rem; }
 table.tdwg td p:last-child { margin-bottom: 0; }
-
-ul.tdwg { padding: 0; margin: 0; }
-ul.tdwg li { display: inline-block; padding: 0.5rem; border: 1px solid #ccc; margin: 0 0.2rem 0.5em 0; }
+table.tdwg code { font-size: 0.9em; color: #b0266b; background: none; border: 0; padding: 0; }
+table.tdwg code::before, table.tdwg code::after { content: none; }
+table.tdwg tr.paleo th, table.tdwg tr.paleo td { background: #f7f4ec; }
+table.tdwg tr.paleo th { font-weight: bold; }
 
 ul.examples { list-style-type: none; width: 100%; padding: 0; margin: 0; }
-ul.examples li { padding: 0.5rem 0; border-bottom: 1px solid #ccc; }
+ul.examples li { font-size: 1em; padding: 0.5rem 0; margin: 0; border-bottom: 1px solid #dee2e6; }
 ul.examples li:first-child { padding-top: 0; }
 ul.examples li:last-child { padding-bottom: 0; border: none; }
-ul.examples span.term { background-color: #eee; padding: 0.25rem 0.5rem; border-radius: 1rem; }
-ul.examples:hover span.term { background-color: #fff; }
 
 // Other
 div.section-title { font-size: 0.8em; text-decoration: underline; font-variant: small-caps; margin-bottom: 0.3em; }

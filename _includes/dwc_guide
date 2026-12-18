@@ -1,0 +1,186 @@
+{%- comment -%}
+Darwin Core implementation guide for paleo data: a text search, filters for class and
+paleo status, then one expandable section per class. Each section describes the class in
+prose, followed by one expandable entry per term. Lists every term in
+_data/glossaries/dwc.yml that has a paleoStatus field, even if the field is blank.
+Classes and terms appear in the order of that file, which follows TDWG. If a class has
+paleoStatus "not applicable", the guide leaves out the class and all of its terms. TDWG
+examples show only if a term has no paleo examples.
+Terms without a paleoStatus value show as "not yet reviewed". Styled to match the
+Darwin Core Quick Reference Guide. The bar in "( | )" is escaped because kramdown reads
+it as a table. Usage:
+{% include dwc_guide %}
+{%- endcomment -%}
+{%- assign _dg_classes = "" | split: "" -%}
+{%- assign _dg_excluded = "" | split: "" -%}
+{%- for t in site.data.glossaries.dwc -%}
+{%- if t.term == t.class and t.paleoStatus == "not applicable" -%}{%- assign _dg_excluded = _dg_excluded | push: t.class -%}{%- endif -%}
+{%- endfor -%}
+{%- for t in site.data.glossaries.dwc -%}
+{%- if t.paleoStatus == nil or t.retired -%}{%- continue -%}{%- endif -%}
+{%- unless _dg_excluded contains t.class -%}{%- assign _dg_classes = _dg_classes | push: t.class -%}{%- endunless -%}
+{%- endfor -%}
+{%- assign _dg_classes = _dg_classes | uniq -%}
+<div class="dwc-guide" id="dwc-guide">
+<div class="tro-filters">
+<div class="tro-filters__group"><label class="tro-filters__label" for="dwc-guide-search">Search terms, definitions, and paleo guidance</label><input type="search" id="dwc-guide-search" class="dwc-guide__search"></div>
+<div class="tro-filters__group" role="group" aria-label="Paleo status"><span class="tro-filters__label">Paleo status</span>
+{%- for s in site.data.vocabularies["paleo-status"] -%}<button type="button" class="tro-filter" data-group="status" data-value="{{ s.term }}" aria-pressed="false">{{ s.label }}</button>{%- endfor -%}
+<button type="button" class="tro-filter" data-group="status" data-value="none" aria-pressed="false">not yet reviewed</button></div>
+<div class="tro-filters__group" role="group" aria-label="Class"><span class="tro-filters__label">Class</span>
+{%- for c in _dg_classes -%}<button type="button" class="tro-filter" data-group="class" data-value="{{ c }}" aria-pressed="false">{{ c }}</button>{%- endfor -%}
+</div>
+<p class="tro-filters__status"><span class="dwc-guide__count" aria-live="polite"></span> <button type="button" class="tro-reset" hidden>Reset filters</button> <button type="button" class="dwc-guide__button dwc-guide__toggle">Expand all classes</button></p>
+</div>
+{%- for c in _dg_classes -%}
+{%- assign _dg_terms = site.data.glossaries.dwc | where: "class", c -%}
+{%- assign _dg_total = 0 -%}
+{%- assign _dg_guided = 0 -%}
+{%- assign _dg_class = nil -%}
+{%- for t in _dg_terms -%}
+{%- if t.paleoStatus == nil or t.retired -%}{%- continue -%}{%- endif -%}
+{%- if t.term == c -%}{%- assign _dg_class = t -%}{%- continue -%}{%- endif -%}
+{%- assign _dg_total = _dg_total | plus: 1 -%}
+{%- if t.paleoUsage != "" -%}{%- assign _dg_guided = _dg_guided | plus: 1 -%}{%- endif -%}
+{%- endfor -%}
+<details class="dwc-guide__class" data-class="{{ c }}">
+<summary><h3 id="{{ c | slugify }}">{{ c }}</h3><span class="dwc-guide__total">{%- if _dg_total == 0 -%}class only{%- else -%}{{ _dg_total }} term{%- if _dg_total != 1 -%}s{%- endif -%}, {{ _dg_guided }} with paleo-specific guidance{%- endif -%}</span></summary>
+<div class="dwc-guide__intro">
+{%- if _dg_class -%}
+{%- assign _dg_def = _dg_class.definition | strip -%}
+{%- assign _dg_end = _dg_def | slice: -1 -%}
+{%- if _dg_end == "." -%}
+{%- assign _dg_length = _dg_def | size | minus: 1 -%}
+{%- assign _dg_def = _dg_def | slice: 0, _dg_length -%}
+{%- endif -%}
+<p>Defined by <a class="external" href="{{ _dg_class.url }}">TDWG</a> as “{{ _dg_def | escape }}{%- if _dg_class.comments == "" -%}.”{%- else -%},” with the following notes: “{{ _dg_class.comments | replace: "( | )", "( \| )" | markdownify | remove: "<p>" | remove: "</p>" | strip }}”{%- endif -%}</p>
+{%- if _dg_class.paleoUsage != "" -%}{{ _dg_class.paleoUsage | prepend: "**Paleo usage:** " | markdownify }}{%- endif -%}
+{%- elsif c == "Record-level" -%}
+<p>Terms that describe the record as a whole. TDWG doesn’t assign them to a class.</p>
+{%- endif -%}
+{%- if _dg_total > 1 -%}<p><button type="button" class="dwc-guide__button dwc-guide__toggle-terms">Expand all terms</button></p>{%- endif -%}
+</div>
+{%- for t in _dg_terms -%}
+{%- if t.paleoStatus == nil or t.retired or t.term == c -%}{%- continue -%}{%- endif -%}
+{%- assign _dg_prefix = t.namespace -%}
+{%- if t.url contains "purl.org/dc/terms/" -%}{%- assign _dg_prefix = "dcterms" -%}{%- endif -%}
+{%- assign _dg_status = t.paleoStatus -%}
+{%- if _dg_status == "" -%}{%- assign _dg_status = "none" -%}{%- endif -%}
+<details class="dwc-guide__term" id="{{ _dg_prefix }}-{{ t.term }}" data-class="{{ t.class }}" data-status="{{ _dg_status }}">
+<summary><span class="dwc-guide__name">{{ t.term }}</span>{%- if t.namespace contains "iri" -%}<span class="dwc-guide__badge">IRI version</span>{%- endif -%}<span class="dwc-guide__badge dwc-guide__badge--{{ _dg_status | slugify }}">{%- if _dg_status == "none" -%}not yet reviewed{%- else -%}{% include vocab_label vocab='paleo-status' term=_dg_status %}{%- endif -%}</span></summary>
+<table class="tdwg"><tbody>
+<tr><th scope="row">Identifier</th><td><a class="external" href="{{ t.url }}">{{ _dg_prefix }}:{{ t.term }}</a></td></tr>
+<tr><th scope="row">Definition</th><td>{{ t.definition | escape }}</td></tr>
+{%- if t.comments != "" -%}<tr><th scope="row">Notes</th><td>{{ t.comments | replace: "( | )", "( \| )" | markdownify }}</td></tr>{%- endif -%}
+{%- if t.paleoUsage != "" -%}<tr class="paleo"><th scope="row">Paleo usage</th><td>{{ t.paleoUsage | markdownify }}</td></tr>{%- endif -%}
+{%- if t.paleoExamples.size > 0 -%}<tr class="paleo"><th scope="row">Paleo examples</th><td><ul class="examples">{%- for e in t.paleoExamples -%}<li>{{ e | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>{%- endfor -%}</ul></td></tr>{%- endif -%}
+{%- if t.examples != "" and t.paleoExamples.size == 0 -%}
+{%- assign _dg_examples = t.examples | replace: ";  `", "; `" | replace: " ;`", "; `" | split: "; `" -%}
+<tr><th scope="row">Examples</th><td><ul class="examples">{%- for e in _dg_examples -%}{%- assign _dg_e = e -%}{%- unless forloop.first -%}{%- assign _dg_e = e | prepend: "`" -%}{%- endunless -%}<li>{{ _dg_e | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>{%- endfor -%}</ul></td></tr>
+{%- endif -%}
+</tbody></table>
+</details>
+{%- endfor -%}
+</details>
+{%- endfor -%}
+</div>
+<script>
+(function () {
+  var root = document.getElementById("dwc-guide");
+  if (!root) return;
+  var all = function (sel, el) { return Array.prototype.slice.call((el || root).querySelectorAll(sel)); };
+  var buttons = all(".tro-filter");
+  var search = root.querySelector(".dwc-guide__search");
+  var count = root.querySelector(".dwc-guide__count");
+  var reset = root.querySelector(".tro-reset");
+  var toggle = root.querySelector(".dwc-guide__toggle");
+  var classes = all(".dwc-guide__class").map(function (el) {
+    return {
+      el: el,
+      name: el.getAttribute("data-class"),
+      text: el.querySelector("summary").textContent.toLowerCase() + " " + el.querySelector(".dwc-guide__intro").textContent.toLowerCase(),
+      toggle: el.querySelector(".dwc-guide__toggle-terms"),
+      terms: all(".dwc-guide__term", el).map(function (t) {
+        return { el: t, status: t.getAttribute("data-status"), text: t.textContent.toLowerCase() };
+      })
+    };
+  });
+  var total = classes.reduce(function (n, c) { return n + c.terms.length; }, 0);
+
+  // Update the label of a button that opens or closes a group of elements
+  function label(button, els, noun) {
+    var closed = els.some(function (el) { return !el.hidden && !el.open; });
+    button.textContent = (closed ? "Expand all " : "Collapse all ") + noun;
+    return closed;
+  }
+  function classEls() { return classes.map(function (c) { return c.el; }); }
+  function termEls(c) { return c.terms.map(function (t) { return t.el; }); }
+  function labels() {
+    label(toggle, classEls(), "classes");
+    classes.forEach(function (c) { if (c.toggle) label(c.toggle, termEls(c), "terms"); });
+  }
+  function setOpen(els, open) { els.forEach(function (el) { if (!el.hidden) el.open = open; }); }
+
+  // Hide terms that don't match, then classes with nothing to show. Open the classes
+  // that match so their terms are visible.
+  function apply() {
+    var selected = { class: [], status: [] }, shown = 0, query = search.value.trim().toLowerCase();
+    buttons.forEach(function (b) {
+      if (b.getAttribute("aria-pressed") === "true") selected[b.getAttribute("data-group")].push(b.getAttribute("data-value"));
+    });
+    var active = query || selected.class.length || selected.status.length;
+    classes.forEach(function (c) {
+      var inClass = !selected.class.length || selected.class.indexOf(c.name) > -1;
+      var visible = 0;
+      c.terms.forEach(function (t) {
+        var ok = inClass && (!selected.status.length || selected.status.indexOf(t.status) > -1) && (!query || t.text.indexOf(query) > -1);
+        t.el.hidden = !ok;
+        if (ok) visible++;
+      });
+      var introMatches = inClass && !selected.status.length && (!query || c.text.indexOf(query) > -1);
+      c.el.hidden = !(visible || introMatches);
+      c.el.open = !!active && !c.el.hidden;
+      shown += visible;
+    });
+    count.textContent = active ? "Showing " + shown + " of " + total + " terms" : total + " terms in " + classes.length + " classes";
+    reset.hidden = !active;
+    labels();
+  }
+
+  function clear() {
+    buttons.forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+    search.value = "";
+    apply();
+  }
+
+  // Open the class or term named in the link, e.g. use-darwin-core#geologicalcontext or
+  // use-darwin-core#dwc-formation
+  function openLinked() {
+    var target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+    if (!target || !root.contains(target)) return;
+    var el = target.closest("details");
+    if (!el) return;
+    if (el.hidden || el.closest(".dwc-guide__class").hidden) clear();
+    el.closest(".dwc-guide__class").open = true;
+    el.open = true;
+    el.scrollIntoView();
+  }
+
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () {
+      b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true");
+      apply();
+    });
+  });
+  search.addEventListener("input", apply);
+  reset.addEventListener("click", clear);
+  toggle.addEventListener("click", function () { setOpen(classEls(), label(toggle, classEls(), "classes")); });
+  classes.forEach(function (c) {
+    if (c.toggle) c.toggle.addEventListener("click", function () { setOpen(termEls(c), label(c.toggle, termEls(c), "terms")); });
+  });
+  root.addEventListener("toggle", labels, true);
+  window.addEventListener("hashchange", openLinked);
+  apply();
+  openLinked();
+})();
+</script>

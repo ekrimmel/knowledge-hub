@@ -1,0 +1,19 @@
+# Controlled vocabulary for paleoStatus tag in _data/glossaries/dwc.yml
+# The test is whether someone mapping to the term needs to read anything beyond TDWG: a
+# term with paleoUsage text is "recommended with paleo-specific guidance", and a reviewed
+# term without it is "recommended". The exception is "use another term", which always has
+# paleoUsage text that names the better term
+# A blank paleoStatus means the term has not been reviewed for paleo yet
+
+- term: recommended
+  label: recommended
+  definition: Use this term as TDWG defines it. It needs no additional paleo context.
+- term: recommended with paleo-specific guidance
+  label: recommended with paleo-specific guidance
+  definition: Use this term when it applies to your data, and read the paleo usage because it benefits from context that TDWG does not provide. Only terms with this status have extra, paleo-specific information.
+- term: use another term
+  label: use another term
+  definition: This term could describe fossil specimens, but another term fits better. The paleo usage says which one.
+- term: not applicable
+  label: not applicable
+  definition: For the most part, this term does not apply to fossil specimens. All terms within a class are included in this guide, regardless of whether or not they are applicable.

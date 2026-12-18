@@ -1,0 +1,14 @@
+{%- comment -%}
+Lists the classes that dwc_guide leaves out, meaning every class in
+_data/glossaries/dwc.yml with paleoStatus "not applicable", as text: "A, B, and C".
+Usage:
+{% include dwc_guide_excluded %}
+{%- endcomment -%}
+{%- assign _dge_classes = "" | split: "" -%}
+{%- for t in site.data.glossaries.dwc -%}
+{%- if t.term == t.class and t.paleoStatus == "not applicable" -%}{%- assign _dge_classes = _dge_classes | push: t.class -%}{%- endif -%}
+{%- endfor -%}
+{%- for c in _dge_classes -%}
+{%- unless forloop.first -%}{%- if _dge_classes.size > 2 -%},{%- endif -%}{{ " " }}{%- if forloop.last -%}and {% endif -%}{%- endunless -%}
+{{- c -}}
+{%- endfor -%}
