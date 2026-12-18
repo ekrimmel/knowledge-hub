@@ -4,10 +4,10 @@ description: This page contains general information about community practices fo
 topics: [taxonomy]
 status: draft
 contributors: ["Erica Krimmel", "Holly Little"]
-last_modified_at: 2025-07-31
+last_modified_at: 2026-12-16
 ---
 
-# Content to expand on
+## Content to expand on
 
 Taxonomic data are stored differently in different [Collections Management Systems](https://paleo-data.github.io/knowledge-hub/how-to-guides). Options include:
 - Multiple flat hierarchical trees for each taxon (Arctos, Symbiota)
@@ -31,9 +31,33 @@ Unranked clades also pose a challenges in fossil taxonomy. Not only are many dat
 
 Identification qualifiers–such as "cf.", "aff.", "sp. A," "sp. etxc.", etc.– are especially important in paleo collections. Figure 1 in [Sigovini et al. 2016](../_data/resources/sigovini-et-al-2016.yml) offers a good framework for how to use qualifiers in taxonomy.
 
-# Resources for taxonomy
+## Nomenclatural codes
 
-## Higher taxonomy across fossil taxonomic groups
+Nomenclatural codes set the rules for publishing scientific names and fixing them to type specimens. They don't decide which classification is correct. Two codes cover most fossils:
+
+| Code | Covers | Current edition |
+| - | - | - |
+| International Code of Zoological Nomenclature (ICZN) | Animals, including fossil animals and trace fossils (ichnotaxa) | Fourth edition, in effect since 2000, with later amendments |
+| International Code of Nomenclature for algae, fungi, and plants (ICN or ICNafp) | Algae, fungi, and plants, including fossils | Madrid Code, published 2025 |
+
+Some protists have been treated under both codes, so check which one applies to a name.
+
+Codes matter for collections data because:
+- **The same idea has different terms.** A currently used name is "valid" under the ICZN and "accepted" or "correct" under the ICN. Record the code in {% include glossary term="nomenclaturalCode" namespace="dwc" %} when a collection spans both.
+- **Kinds of types differ.** For example, only the ICN recognizes epitypes. Use terms from the relevant code in {% include glossary term="typeStatus" namespace="dwc" %}.
+- **Type data need to be findable.** For new fossil-species published from 1 January 2026, the Madrid Code (Art. 40.8) requires authors to state where the holotype sits within the rock, sediment, or preparation. Keep this information, such as slide coordinates, with the specimen record.
+- **Part and counterpart are one specimen.** The Madrid Code (Art. 8) treats the two halves of a split rock as the same specimen. Make sure catalog records link them.
+
+{% include resource_card filename='iczn-1999.yml' %}
+{% include resource_card filename='madrid-code.yml' %}
+{% include resource_card filename='iop-fossil-plant-nomenclature.yml' %}
+{% include resource_card filename='iop-madrid-code-holotypes.yml' %}
+
+## Resources for taxonomy
+
+{% include taxonomic_resource_overview %}
+
+### Higher taxonomy across fossil taxonomic groups
 
 {% include resource_card filename='worms.yml' %}
 {% include resource_card filename='irmng.yml' %}
@@ -42,7 +66,7 @@ Identification qualifiers–such as "cf.", "aff.", "sp. A," "sp. etxc.", etc.–
 {% include resource_card filename='itis.yml' %}
 {% include resource_card filename='bugguide.yml' %}
 
-## Micropaleontology
+### Micropaleontology
 See Paleobotany (below) for pollen and spores.
 
 {% include resource_card filename='foraminifera.yml' %}
@@ -51,14 +75,14 @@ See Paleobotany (below) for pollen and spores.
 {% include resource_card filename='col.yml' %}
 {% include resource_card filename='pbdb.yml' %}
 
-## Ichnology/Trace fossils
+### Ichnology/Trace fossils
 
 {% include resource_card filename='carpenter-et-al-1994.yml' %}
 {% include resource_card filename='lockley-peterson-2003.yml' %}
 {% include resource_card filename='irmng.yml' %}
 {% include resource_card filename='pbdb.yml' %}
 
-## Invertebrate paleontology
+### Invertebrate paleontology
 
 {% include resource_card filename='treatise-ip.yml' %}
 {% include resource_card filename='bouchet-et-al-2010.yml' %}
@@ -74,7 +98,7 @@ See Paleobotany (below) for pollen and spores.
 {% include resource_card filename='col.yml' %}
 {% include resource_card filename='pbdb.yml' %}
 
-## Paleobotany
+### Paleobotany
 Including palynology.
 
 {% include resource_card filename='ifpni.yml' %}
@@ -95,7 +119,7 @@ Including palynology.
 {% include resource_card filename='pbdb.yml' %}
 {% include resource_card filename='itis.yml' %}
 
-## Vertebrates
+### Vertebrates
 
 {% include resource_card filename='mckenna-bell-1997.yml' %}
 {% include resource_card filename='carroll-1988.yml' %}
