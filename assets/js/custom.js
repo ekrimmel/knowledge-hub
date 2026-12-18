@@ -8,7 +8,7 @@ $(document).ready(function() {
         kh.containers = {};
         kh.sortBy = {};
         kh.iframes = {};
-        $rows = $("table").find("tr:has(td)");
+        $rows = $("table.faceted").find("tr[data-tags]");
         $facets = $("ul.faceted").find("li");
         $sortButtons = $("img.sortFacet");
         const pageName = window.location.pathname;
