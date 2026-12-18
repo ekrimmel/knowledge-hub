@@ -18,11 +18,11 @@ last_modified_at: 2025-09-15
 - For text-heavy one-off data entry, e.g. when typing a sentence in a notes field associated with each row.
 - For projects with multiple users on separate computers.
 
-# Getting started
+## Getting started
 
 Download OpenRefine from [https://openrefine.org](https://openrefine.org).
 
-# Basic tutorials
+## Basic tutorials
 
 See links below for our recommended tutorials on how to use OpenRefine. OpenRefine itself maintains a more comprehensive list of [externally produced tutorials here](https://github.com/OpenRefine/OpenRefine/wiki/External-Resources), and searching on [YouTube](https://www.youtube.com/results?search_query=openrefine) and [Vimeo](https://www.youtube.com/results?search_query=openrefine) will also lead to many relevant videos.
 
@@ -33,15 +33,15 @@ See links below for our recommended tutorials on how to use OpenRefine. OpenRefi
 - Handouts created for use during the 2019 VRA Annual Conference workshop, _Clean, Transform and Enhance Your Data_: [Download and Install OpenRefine](https://docs.google.com/document/d/1Z863T411TKd1FnmKrbEAERCPHNzxj4enscjTe3OnfgM/edit?usp=sharing) and [Getting Started with OpenRefine](https://docs.google.com/document/d/1fH_kqo5QtrovLk63uRf4ixScMMy-jO5IikrCOeZl6JM/edit?usp=sharing)
 - [Data Cleaning with OpenRefine](https://www.youtube.com/watch?v=6DIsErw8noM), and online short seminar organized by the Harvard Library (2020-06-25)
 
-# Reconciliation
+## Reconciliation
 
 Reconciliation in OpenRefine allows you to look up values from your dataset in an external source, such as Wikidata. When you reconcile a value, OpenRefine can use fuzzy matching to find multiple possibly options for which value in the external source yours matches with. You can then select the appropriate match and pull additional values into your dataset from the external source based on the match. Learn more about [reconciliation from the OpenRefine documentation here](https://docs.openrefine.org/manual/reconciling), and see [this list of additional sources offering reconciliation services through OpenRefin](https://reconciliation-api.github.io/testbench/#/)e.
 
-# Scripting
+## Scripting
 
 OpenRefine enables a variety of options for using scripting to extend the functionally of its graphical user interface. The main scripting languages used are General Refine Expression Language (GREL), which is similar to Excel string formulas, and Python. It can also be helpful to familiarize yourself with JavaScript Object Notation (JSON), which is a common data-interchange format.
 
-## Handy GREL scripts
+### Handy GREL scripts
 
 - To trim leading and trailing whitespace, navigate to _Edit cells > Transform_ and use the following code: `value.trim()`. This functionality can also be accomplished without scripting by navigating to _Edit cells > Common transforms > Trim leading and trailing whitespace_.
 
@@ -63,7 +63,7 @@ OpenRefine enables a variety of options for using scripting to extend the functi
 
 - To parse the results of Google Maps reverse geocoding, navigate to _Edit cells > Transform_ and use the following code: `forEach(value.parseJson().results[0].address_components,x,[x.types[0], x.long_name].join("::")).join("|")`.
 
-# Join the community
+## Join the community
 
 There are many audiences for OpenRefine, and the best community to join is one that aligns with your usage context and skill level. The OpenRefine Google Group is maintained by OpenRefine, and most messages posted are more technical. 
 

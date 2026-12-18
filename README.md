@@ -76,6 +76,8 @@ Additional YAML metadata (for example, related to page layouts and navigation) a
 
 Content is written in Markdown, which is a simple, readable syntax used to format text documents. Write all content below the front matter. See this handy [cheat sheet for Markdown](https://www.markdownguide.org/cheat-sheet/). Markdown files can also include HTML, but HTML should be used sparingly and only when suitable Markdown is not available, e.g. for embed tags.
 
+Start headings at level 2 (`##`) and nest them in order. The site displays the page `title` from the front matter as the level 1 heading, so content should not use `#`.
+
 Jekyll also supports [Liquid](https://shopify.github.io/liquid/), which is a template language that can be used to add dynamic content to pages. Liquid tags should also be used sparingly, with the primary exceptions being (1) use of the `relative_url` filter to link to pages elsewhere on the site and (2) use of `include` tags to display widgets defined by either the Minimal Mistakes template or created specifically for this site. Each of these situations is described in more detail below.
 
 ### Link within the site

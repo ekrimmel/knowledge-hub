@@ -28,6 +28,6 @@ As the United States paleo collections community wraps up funding on several The
 
 {% include resource_card filename='georef-for-paleo.yml' %}
 
-# Conferences
+## Conferences
 
 pending
