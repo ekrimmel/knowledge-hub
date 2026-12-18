@@ -31,7 +31,7 @@ Symbiota software is particularly well-suited to is enabling flexible digitizati
 
 ### Cataloging
 
-Sometimes "cataloging" is used interchangably with "trasncription" and "databasing". 
+Sometimes "cataloging" is used interchangably with "transcription" and "databasing". 
 
 Because data transcription inherently involves judgement calls, and not all label data can be accurately represented using existing data standards, imaging specimen label images is recommended whenever possible. 
 
