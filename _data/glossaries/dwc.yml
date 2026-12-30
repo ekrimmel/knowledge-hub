@@ -81,7 +81,7 @@
     too. This is an oddity, because an artificial replica isn't a fossil, but no other
     value fits better. Use it for unaltered Quaternary remains if you manage them
     as fossils. Note that this term may eventually be replaced in implementation by
-    dwc:materialEntityCategory and dwc:materialEntityType.
+    `materialEntityCategory` and `materialEntityType`.
   paleoExamples:
   - '`FossilSpecimen`'
 - term: informationWithheld
@@ -164,9 +164,10 @@
     Argentina"}`'
   paleoStatus: recommended
   paleoUsage: Use this term to share structured data that is important to your specimen
-    but not captured in other Darwin Core terms (at least not yet). For example, you might share details
-    about morphology or preparation. Also use it for original stratigraphic wording
-    that doesn't fit the standard terms, such as "Tertiary" or "Permian?".
+    but not captured in other Darwin Core terms (at least not yet). For example, you
+    might share details about morphology or preparation. Also use it for original
+    stratigraphic wording that doesn't fit the standard terms, such as "Permian?"
+    or "Tertiary."
   paleoExamples:
   - '`{"verbatimChronostratigraphy":"Tertiary"}`'
   - '`{"verbatimLithostratigraphy":"upper Dakota"}`'
@@ -220,9 +221,12 @@
   comments: Recommended best practice is to use a globally unique identifier.
   examples: ''
   paleoStatus: recommended
-  paleoUsage: 'Although internal institutional identifiers are acceptable, for human agents ORCID
-    (living people) or Wikidata (dead people) identifiers are more widely useful.'
-  paleoExamples: ['`http://www.wikidata.org/entity/Q2623977`', '`https://orcid.org/0000-0002-2954-8905`']
+  paleoUsage: Although internal institutional identifiers are acceptable, for human
+    agents ORCID (living people) or Wikidata (dead people) identifiers are more widely
+    useful.
+  paleoExamples:
+  - '`http://www.wikidata.org/entity/Q2623977`'
+  - '`https://orcid.org/0000-0002-2954-8905`'
 - term: agentType
   definition: A category that best matches the nature of a dcterms:Agent.
   namespace: dwc
@@ -1380,9 +1384,10 @@
     set.
   examples: '`https://opencontext.org/subjects/e54377f7-4452-4315-b676-40679b10c4d9`'
   paleoStatus: use if applicable
-  paleoUsage: Use only if your database gives stratigraphic records their own identifiers for the combined context of chrono- and litho- stratigraphy.
-    Use the identifier for the shared context, such as a measured horizon, not the
-    specimen or the locality. Make it globally unique if you can.
+  paleoUsage: Use only if your database gives stratigraphic records their own identifiers
+    for the combined context of chrono- and lithostratigraphy. Use the identifier
+    for the shared context, such as a measured horizon, not the specimen or the locality.
+    Make it globally unique if you can.
   paleoExamples: []
 - term: earliestEonOrLowestEonothem
   definition: The full name of the earliest possible geochronologic eon or lowest
@@ -1441,7 +1446,8 @@
     at this rank without it. Fill in both `earliestEraOrLowestErathem` and `latestEraOrHighestErathem`,
     even when the values are the same.
   paleoExamples:
-  - '`earliestEraOrLowestErathem` = `Paleozoic` and `latestEraOrHighestErathem` = `Paleozoic`'
+  - '`earliestEraOrLowestErathem` = `Paleozoic` and `latestEraOrHighestErathem` =
+    `Paleozoic`'
   - '`earliestEraOrLowestErathem` = `Mesozoic` and `latestEraOrHighestErathem` = `Cenozoic`,
     for a specimen from a Cretaceous to Paleogene unit'
 - term: latestEraOrHighestErathem
@@ -1461,7 +1467,8 @@
     at this rank without it. Fill in both `earliestEraOrLowestErathem` and `latestEraOrHighestErathem`,
     even when the values are the same.
   paleoExamples:
-  - '`earliestEraOrLowestErathem` = `Paleozoic` and `latestEraOrHighestErathem` = `Paleozoic`'
+  - '`earliestEraOrLowestErathem` = `Paleozoic` and `latestEraOrHighestErathem` =
+    `Paleozoic`'
   - '`earliestEraOrLowestErathem` = `Mesozoic` and `latestEraOrHighestErathem` = `Cenozoic`,
     for a specimen from a Cretaceous to Paleogene unit'
 - term: earliestPeriodOrLowestSystem
@@ -1479,9 +1486,9 @@
     If your database stores only a narrower unit, derive this value from it. Data
     aggregators don't currently do this for you, and people can't find your specimen
     at this rank without it. Translate names that are no longer standard into a range;
-    for example, the chart replaces "Tertiary" with the Paleogene and Neogene. Keep the original wording in `dynamicProperties`. Fill in both
-    `earliestPeriodOrLowestSystem` and `latestPeriodOrHighestSystem`, even when the
-    values are the same.
+    for example, the chart replaces "Tertiary" with the Paleogene and Neogene. Keep
+    the original wording in `dynamicProperties`. Fill in both `earliestPeriodOrLowestSystem`
+    and `latestPeriodOrHighestSystem`, even when the values are the same.
   paleoExamples:
   - '`earliestPeriodOrLowestSystem` = `Cretaceous` and `latestPeriodOrHighestSystem`
     = `Cretaceous`'
@@ -1502,9 +1509,9 @@
     If your database stores only a narrower unit, derive this value from it. Data
     aggregators don't currently do this for you, and people can't find your specimen
     at this rank without it. Translate names that are no longer standard into a range;
-    for example, the chart replaces "Tertiary" with the Paleogene and Neogene. Keep the original wording in `dynamicProperties`. Fill in both
-    `earliestPeriodOrLowestSystem` and `latestPeriodOrHighestSystem`, even when the
-    values are the same.
+    for example, the chart replaces "Tertiary" with the Paleogene and Neogene. Keep
+    the original wording in `dynamicProperties`. Fill in both `earliestPeriodOrLowestSystem`
+    and `latestPeriodOrHighestSystem`, even when the values are the same.
   paleoExamples:
   - '`earliestPeriodOrLowestSystem` = `Cretaceous` and `latestPeriodOrHighestSystem`
     = `Cretaceous`'
@@ -1525,12 +1532,12 @@
     If your database stores only a narrower unit, derive this value from it. Data
     aggregators don't currently do this for you, and people can't find your specimen
     at this rank without it. Include the period when the name is only a position,
-    such as "Late Cretaceous" instead of "Late". Prefer "Early" and "Late", not "Lower" and
-    "Upper", because this guide treats these terms as the age of the specimen. Darwin
-    Core has no term for subperiods, so put "Mississippian" or "Pennsylvanian" here
-    and "Carboniferous" in the period terms. Include the position if you know it,
-    such as "Middle Pennsylvanian". Fill in both `earliestEpochOrLowestSeries` and
-    `latestEpochOrHighestSeries`, even when the values are the same.
+    such as "Late Cretaceous" instead of "Late." Prefer "Early" and "Late," not "Lower"
+    and "Upper," because this guide treats these terms as the age of the specimen.
+    Darwin Core has no term for subperiods, so put "Mississippian" or "Pennsylvanian"
+    here and "Carboniferous" in the period terms. Include the position if you know
+    it, such as "Middle Pennsylvanian." Fill in both `earliestEpochOrLowestSeries`
+    and `latestEpochOrHighestSeries`, even when the values are the same.
   paleoExamples:
   - '`earliestEpochOrLowestSeries` = `Miocene` and `latestEpochOrHighestSeries` =
     `Pliocene`'
@@ -1553,12 +1560,12 @@
     If your database stores only a narrower unit, derive this value from it. Data
     aggregators don't currently do this for you, and people can't find your specimen
     at this rank without it. Include the period when the name is only a position,
-    such as "Late Cretaceous" instead of "Late". Prefer "Early" and "Late", not "Lower" and
-    "Upper", because this guide treats these terms as the age of the specimen. Darwin
-    Core has no term for subperiods, so put "Mississippian" or "Pennsylvanian" here
-    and "Carboniferous" in the period terms. Include the position if you know it,
-    such as "Middle Pennsylvanian". Fill in both `earliestEpochOrLowestSeries` and
-    `latestEpochOrHighestSeries`, even when the values are the same.
+    such as "Late Cretaceous" instead of "Late." Prefer "Early" and "Late," not "Lower"
+    and "Upper," because this guide treats these terms as the age of the specimen.
+    Darwin Core has no term for subperiods, so put "Mississippian" or "Pennsylvanian"
+    here and "Carboniferous" in the period terms. Include the position if you know
+    it, such as "Middle Pennsylvanian." Fill in both `earliestEpochOrLowestSeries`
+    and `latestEpochOrHighestSeries`, even when the values are the same.
   paleoExamples:
   - '`earliestEpochOrLowestSeries` = `Miocene` and `latestEpochOrHighestSeries` =
     `Pliocene`'
@@ -1617,9 +1624,10 @@
   examples: '`Maastrichtian`'
   paleoStatus: use if applicable
   paleoUsage: Use for zones defined by fossils, such as ammonite, conodont, or foraminifera
-    zones, and for land mammal ages. Give the full name, including "Zone". For land
-    mammal ages, also fill in the time terms with the equivalent ICS range. Fill in both `lowestBiostratigraphicZone` and `highestBiostratigraphicZone`,
-    even when the values are the same.
+    zones, and for land mammal ages. Give the full name, including "Zone." For land
+    mammal ages, also fill in the time terms with the equivalent ICS range. Fill in
+    both `lowestBiostratigraphicZone` and `highestBiostratigraphicZone`, even when
+    the values are the same.
   paleoExamples:
   - '`lowestBiostratigraphicZone` = `Baculites compressus Zone` and `highestBiostratigraphicZone`
     = `Baculites compressus Zone`'
@@ -1636,9 +1644,10 @@
   examples: '`Blancan`'
   paleoStatus: use if applicable
   paleoUsage: Use for zones defined by fossils, such as ammonite, conodont, or foraminifera
-    zones, and for land mammal ages. Give the full name, including "Zone". For land
-    mammal ages, also fill in the time terms with the equivalent ICS range. Fill in both `lowestBiostratigraphicZone` and `highestBiostratigraphicZone`, even
-    when the values are the same.
+    zones, and for land mammal ages. Give the full name, including "Zone." For land
+    mammal ages, also fill in the time terms with the equivalent ICS range. Fill in
+    both `lowestBiostratigraphicZone` and `highestBiostratigraphicZone`, even when
+    the values are the same.
   paleoExamples:
   - '`lowestBiostratigraphicZone` = `Baculites compressus Zone` and `highestBiostratigraphicZone`
     = `Baculites compressus Zone`'
@@ -1672,7 +1681,7 @@
   examples: '`Bathurst`; `Lower Wealden`'
   paleoStatus: recommended
   paleoUsage: Give the full name, including the rank or the lithology that is part
-    of the name. For example, write "Cutler Group", not "Cutler", so the value makes
+    of the name. For example, write "Cutler Group," not "Cutler," so the value makes
     sense on its own. Spell out "Group" instead of "Gp."
   paleoExamples:
   - '`Cutler Group`'
@@ -1688,10 +1697,10 @@
   examples: '`Notch Peak Formation`; `House Limestone`; `Fillmore Formation`'
   paleoStatus: recommended
   paleoUsage: Give the full name, including the rank or the lithology that is part
-    of the name. For example, write "Wasatch Formation", not "Wasatch" or "Wasatch
-    Fm.". Some formal names use a rock type instead of "Formation", such as "Dakota
+    of the name. For example, write "Wasatch Formation," not "Wasatch" or "Wasatch
+    Fm." Some formal names use a rock type instead of "Formation," such as "Dakota
     Sandstone"; follow the name in a lexicon such as [Geolex](https://ngmdb.usgs.gov/Geolex/).
-    Put informal or uncertain wording, such as "upper Dakota" or "Dakota?", in `dynamicProperties`.
+    Put informal or uncertain wording, such as "Dakota?" or "upper Dakota," in `dynamicProperties`.
   paleoExamples:
   - '`Wasatch Formation`'
   - '`Dakota Sandstone`'
@@ -1724,11 +1733,9 @@
   comments: ''
   examples: '`Harlem coal`'
   paleoStatus: recommended
-  paleoUsage: Use for named beds. Put field numbers, such as "bed 12", in `locationRemarks`.
+  paleoUsage: Use for named beds. Put field numbers, such as "bed 12," in `locationRemarks`.
     For measured positions, see `minimumDistanceAboveSurfaceInMeters`.
-  paleoExamples:
-  - '`Harlem coal`'
-  - '`McAbee Fossil Beds`'
+  paleoExamples: []
 - term: geologicEvent
   definition: A name of an identifiable event during which one or more geologic processes
     acted to create or modify one or more dwc:GeologicalMaterials.
@@ -2317,8 +2324,8 @@
     this term allows for any string literal value.'
   examples: '`USGS CENO LOC 21387`; `UCM 2025001`'
   paleoStatus: recommended
-  paleoUsage: 'This term is typically the best place to put what paleo collections typically
-    think of as "locality numbers."'
+  paleoUsage: This term is typically the best place to put what paleo collections
+    think of as "locality numbers."
   paleoExamples: []
 - term: siteNumber
   definition: An identifier for a named site.
@@ -2549,9 +2556,9 @@
     Quarry`; `Red Cloud Mine`; `NEON Niwot Ridge Mountain Research Station (NIWO)`;
     `Hagerman Fossil Beds`; `Mauna Kea`'
   paleoStatus: recommended
-  paleoUsage: 'Use this term to group fossil localities that are referred to more broadly, such
-    as lagersttatten, historic collecting sites, or other named localities that are not
-    necessarily a single point or area.'
+  paleoUsage: Use this term to group fossil localities that are referred to more broadly,
+    such as Lagerstätten, historic collecting sites, or other named localities that
+    are not necessarily a single point or area.
   paleoExamples: []
 - term: minimumElevationInMeters
   definition: The least elevation within a range of elevations, measured relative
@@ -2764,8 +2771,8 @@
   examples: '`-41.0983423`'
   paleoStatus: recommended
   paleoUsage: Share the most precise value you can. If you need to protect a locality,
-    truncate the value, for example to a tenth of a degree. Don't round or randomize it. Then explain
-    what you did in `dataGeneralizations`, increase `coordinateUncertaintyInMeters`
+    truncate the value, for example to a tenth of a degree. Don't round or randomize
+    it. Then explain what you did in `dataGeneralizations`, increase `coordinateUncertaintyInMeters`
     to match, and make sure that `decimalLongitude`, the verbatim coordinate terms,
     and the locality description don't give the location away. See [sensitive localities](https://paleo-data.github.io/how-to-guides/manage-data-about-sensitive-localities)
     for more on conventions used in the paleo collections community.
@@ -2783,8 +2790,8 @@
   examples: '`-121.1761111`'
   paleoStatus: recommended
   paleoUsage: Share the most precise value you can. If you need to protect a locality,
-    truncate the value, for example to a tenth of a degree. Don't round or randomize it. Then explain
-    what you did in `dataGeneralizations`, increase `coordinateUncertaintyInMeters`
+    truncate the value, for example to a tenth of a degree. Don't round or randomize
+    it. Then explain what you did in `dataGeneralizations`, increase `coordinateUncertaintyInMeters`
     to match, and make sure that `decimalLatitude`, the verbatim coordinate terms,
     and the locality description don't give the location away. See [sensitive localities](https://paleo-data.github.io/how-to-guides/manage-data-about-sensitive-localities)
     for more on conventions used in the paleo collections community.
@@ -3321,10 +3328,10 @@
     `molecularBiologicalExtract`, `mineral`, `rock`, `fossil`, `chemical`, `humanArtifactWithBiologicalConstituent`,
     `humanArtifactWithoutBiologicalConstituent`, and `mixed`'
   paleoStatus: recommended
-  paleoUsage: 'A controlled vocabulary for this term is under development by the Darwin Core
-    Maintenance Group as of 2026-12. This guide will be updated with the appropriate value for
-    fossil specimens once the vocabulary is finalized. Note that this term will functionally
-    replace dwc:basisOfRecord in the near future, at least for GBIF.'
+  paleoUsage: A controlled vocabulary for this term is under development by the Darwin
+    Core Maintenance Group as of 2026-12. This guide will be updated with the appropriate
+    value for fossil specimens once the vocabulary is finalized. Note that this term
+    will functionally replace `basisOfRecord` in the near future, at least for GBIF.
   paleoExamples: []
 - term: materialEntityCategory
   definition: A high-level, mutually exclusive classification describing the fundamental
@@ -3354,11 +3361,18 @@
     `Taxidermy mount`; `Blood sampling cards`; `Oversized fossil`; `Anthropogenic
     Artifact`'
   paleoStatus: recommended
-  paleoUsage: 'The paleo collections community is working on a controlled vocabulary to support this
-    term, but it is not yet finalized. The paleo examples here reflect the current (2026-12) state of
-    that work.'
-  paleoExamples: ['`bulk fossil sample`', '`fossil in matrix`', '`amber`', '`isolated fossil`',
-  '`stratigraphic fossil sample`', '`trace fossil`', '`natural cast or mold`', '`fossil mount`']
+  paleoUsage: The paleo collections community is working on a controlled vocabulary
+    to support this term, but it is not yet finalized. The paleo examples here reflect
+    the current (2026-12) state of that work.
+  paleoExamples:
+  - '`bulk fossil sample`'
+  - '`fossil in matrix`'
+  - '`amber`'
+  - '`isolated fossil`'
+  - '`stratigraphic fossil sample`'
+  - '`trace fossil`'
+  - '`natural cast or mold`'
+  - '`fossil mount`'
 - term: materialEntityType
   definition: A more generic classification of a dwc:MaterialEntity than dwc:preparations
     but less broad than dwc:materialEntityCategory.
@@ -3589,12 +3603,12 @@
   examples: '`fossil`; `cast`; `photograph`; `DNA extract`; `skin | skull | skeleton`;
     `whole animal (EtOH) | tissue (EDTA)`'
   paleoStatus: recommended
-  paleoUsage: 'This is a particularly important term for fossil specimens, and is in need
-    of refinement and/or expansion to better support the needs of the paleo collections community.
-    For the time being, use it to record information about preparation methods applied to a
-    fossil specimen. Use dwc:materialEntityType to record higher level information about the nature
-    of the specimen.'
-  paleoExamples: ['`slide mounted thin section`', '`partially in matrix`']
+  paleoUsage: This is a particularly important term for fossil specimens, and is in
+    need of refinement and/or expansion to better support the needs of the paleo collections
+    community. For the time being, use it to record information about preparation
+    methods applied to a fossil specimen. Use `materialEntityType` to record higher-level
+    information about the nature of the specimen.
+  paleoExamples: []
 - term: preparations
   definition: A preparation or preservation method for a specimen.
   namespace: dwciri
@@ -3820,10 +3834,11 @@
   examples: '`https://arctos.database.museum/guid/MSB:Mamm:231731?seid=966527`; `3854b337a-da0b-483f-a1c7-107403bdbb40`;
     `http://n2t.net/ark:/65665/3854b337a-da0b-483f-a1c7-107403bdbb40`'
   paleoStatus: use another term
-  paleoUsage: Historically (the past couple decades) `occurrenceID` has been a primary key for
-    publishing specimen records, however this will shift to `materialEntityID` sometime in the
-    near future. For the time being, it is recommended to use whichever aligns with your current
-    data publishing workflow, or to publish the same value in both fields until the transition is complete.
+  paleoUsage: Historically (the past couple of decades) `occurrenceID` has been a
+    primary key for publishing specimen records; however, this will shift to `materialEntityID`
+    sometime in the near future. For the time being, it is recommended to use whichever
+    aligns with your current data publishing workflow, or to publish the same value
+    in both fields until the transition is complete.
   paleoExamples: []
 - term: recordedBy
   definition: A name for a dcterms:Agent responsible for recording a dwc:Event.
@@ -5059,9 +5074,11 @@
   comments: ''
   examples: '`Grinnell Resurvey Mammals`; `Lacey Ctenomys Recaptures`'
   paleoStatus: recommended
-  paleoUsage: 'Use this term to aggregate data digitized or mobilized as part of a specific project,
-    such as one of the Thematic Collections Networks funded by the US National Science Foundation.'
-  paleoExamples: ['`Eastern Pacific Invertebrate Communities of the Cenozoic (EPICC) TCN`']
+  paleoUsage: Use this term to aggregate data digitized or mobilized as part of a
+    specific project, such as one of the Thematic Collections Networks funded by the
+    US National Science Foundation.
+  paleoExamples:
+  - '`Eastern Pacific Invertebrate Communities of the Cenozoic (EPICC) TCN`'
 - term: datasetID
   definition: An identifier for the set of data. May be a global unique identifier
     or an identifier specific to a collection or institution.
