@@ -1,0 +1,29 @@
+{%- comment -%}
+One expandable Darwin Core term, shared by dwc_guide and dwc_terms. TDWG examples show only
+if the term has no paleo examples. The bar in "( | )" is escaped because kramdown reads it
+as a table. Parameters:
+- term: an entry from _data/glossaries/dwc.yml
+- anchor: "yes" adds an id to link to. Only the full guide uses it, so that ids stay unique
+- guide_link: "yes" adds a link to the term in the full guide
+Usage:
+{% include dwc_term_entry term=t anchor='yes' %}
+{%- endcomment -%}
+{%- assign _dte = include.term -%}
+{%- assign _dte_prefix = _dte.namespace -%}
+{%- if _dte.url contains "purl.org/dc/terms/" -%}{%- assign _dte_prefix = "dcterms" -%}{%- endif -%}
+{%- assign _dte_usage = _dte.paleoUsage | default: "" -%}
+<details class="dwc-guide__term"{%- if include.anchor == "yes" %} id="{{ _dte_prefix }}-{{ _dte.term }}"{%- endif %} data-class="{{ _dte.class }}" data-status="{{ _dte.paleoStatus }}"{%- if _dte_usage != "" %} data-guidance="yes"{%- endif -%}>
+<summary><span class="dwc-guide__name">{{ _dte.term }}</span>{%- if _dte.namespace contains "iri" -%}<span class="dwc-guide__badge">IRI version</span>{%- endif -%}{%- if _dte.paleoStatus -%}<span class="dwc-guide__badge dwc-guide__badge--{{ _dte.paleoStatus | slugify }}">{% include vocab_label vocab='paleo-status' term=_dte.paleoStatus %}</span>{%- endif -%}{%- if _dte_usage != "" -%}<span class="dwc-guide__badge dwc-guide__badge--guidance">paleo-specific guidance</span>{%- endif -%}</summary>
+<table class="tdwg"><tbody>
+<tr><th scope="row">Identifier</th><td><a class="external" href="{{ _dte.url }}">{{ _dte_prefix }}:{{ _dte.term }}</a></td></tr>
+<tr><th scope="row">Definition</th><td>{{ _dte.definition | escape }}</td></tr>
+{%- if _dte.comments != "" -%}<tr><th scope="row">Notes</th><td>{{ _dte.comments | replace: "( | )", "( \| )" | markdownify }}</td></tr>{%- endif -%}
+{%- if _dte_usage != "" -%}<tr class="paleo"><th scope="row">Paleo usage</th><td>{{ _dte_usage | markdownify }}</td></tr>{%- endif -%}
+{%- if _dte.paleoExamples.size > 0 -%}<tr class="paleo"><th scope="row">Paleo examples</th><td><ul class="examples">{%- for e in _dte.paleoExamples -%}<li>{{ e | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>{%- endfor -%}</ul></td></tr>
+{%- elsif _dte.examples != "" -%}
+{%- assign _dte_examples = _dte.examples | replace: ";  `", "; `" | replace: " ;`", "; `" | split: "; `" -%}
+<tr><th scope="row">Examples</th><td><ul class="examples">{%- for e in _dte_examples -%}{%- assign _dte_e = e -%}{%- unless forloop.first -%}{%- assign _dte_e = e | prepend: "`" -%}{%- endunless -%}<li>{{ _dte_e | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>{%- endfor -%}</ul></td></tr>
+{%- endif -%}
+{%- if include.guide_link == "yes" -%}<tr><th scope="row">Full guide</th><td><a href="{{ '/how-to-guides/use-darwin-core' | relative_url }}#{{ _dte_prefix }}-{{ _dte.term }}">See {{ _dte.term }} in the DwC paleo implementation guide</a></td></tr>{%- endif -%}
+</tbody></table>
+</details>

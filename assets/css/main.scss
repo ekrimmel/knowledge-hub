@@ -115,6 +115,8 @@ div.archive__item-excerpt { margin: 0 5%; }
 .dwc-guide__class > summary h3 { font-size: 1.15rem; margin: 0 auto 0 0; padding: 0; border: 0; overflow-wrap: anywhere; }
 .dwc-guide__total { font-size: 0.8rem; color: #3d4144; }
 .dwc-guide__intro { padding: 1rem 0.5rem 0.25rem; }
+.dwc-guide__summary { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; margin: 2em 0 0.75rem; }
+.dwc-guide__summary h3 { margin: 0; }
 .dwc-guide__intro p { margin: 0 0 1rem; }
 
 .dwc-guide__term { margin-bottom: 0.5rem; scroll-margin-top: 4em; }

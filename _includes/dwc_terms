@@ -1,0 +1,94 @@
+{%- comment -%}
+Shows selected Darwin Core terms in the same format as dwc_guide, without the search and
+filters. Name the terms, or name a class. Parameters:
+- terms: term names separated by "|", shown in the order listed. A name with an IRI version
+  gives the regular term; add the prefix for the other, such as chronoiri:materialDated
+- class: a class name. Shows its terms in TDWG order. Ignored if terms is given
+- status: with class, paleo statuses to show, separated by "|". Without it, terms that are
+  "not applicable" are left out
+- guidance: with class, "yes" shows only terms with paleo-specific guidance
+- intro: with class, "no" leaves out the description of the class
+The list starts with a level 3 heading: "Relevant DwC terms" with terms, or the name of the
+class with class. Both sit next to a button that expands all terms (see assets/js/custom.js).
+Names that don't match anything show a warning on the page. Usage:
+{% include dwc_terms terms='decimalLatitude|decimalLongitude|geodeticDatum' %}
+{% include dwc_terms class='Location' status='recommended' intro='no' %}
+{%- endcomment -%}
+{%- assign _dt_hidden = "" | split: "" -%}
+{%- assign _dt_errors = "" | split: "" -%}
+{%- assign _dt_picked = "" | split: "" -%}
+{%- assign _dt_class = nil -%}
+{%- for t in site.data.glossaries.dwc -%}
+{%- if t.term == t.class and t.paleoStatus == "not applicable" -%}{%- assign _dt_hidden = _dt_hidden | push: t.class -%}{%- endif -%}
+{%- endfor -%}
+{%- if include.terms -%}
+{%- assign _dt_names = include.terms | split: "|" -%}
+{%- for n in _dt_names -%}
+{%- assign _dt_name = n | strip -%}
+{%- if _dt_name == "" -%}{%- continue -%}{%- endif -%}
+{%- assign _dt_parts = _dt_name | split: ":" -%}
+{%- assign _dt_local = _dt_parts | last -%}
+{%- assign _dt_want = "" -%}
+{%- if _dt_parts.size > 1 -%}{%- assign _dt_want = _dt_parts | first -%}{%- endif -%}
+{%- assign _dt_matches = site.data.glossaries.dwc | where: "term", _dt_local -%}
+{%- assign _dt_found = nil -%}
+{%- assign _dt_best = 0 -%}
+{%- for t in _dt_matches -%}
+{%- assign _dt_prefix = t.namespace -%}
+{%- if t.url contains "purl.org/dc/terms/" -%}{%- assign _dt_prefix = "dcterms" -%}{%- endif -%}
+{%- assign _dt_score = 1 -%}
+{%- unless t.namespace contains "iri" -%}{%- assign _dt_score = _dt_score | plus: 2 -%}{%- endunless -%}
+{%- if t.paleoStatus -%}{%- assign _dt_score = _dt_score | plus: 1 -%}{%- endif -%}
+{%- if _dt_want != "" and _dt_want != _dt_prefix -%}{%- assign _dt_score = 0 -%}{%- endif -%}
+{%- if _dt_score > _dt_best -%}{%- assign _dt_found = t -%}{%- assign _dt_best = _dt_score -%}{%- endif -%}
+{%- endfor -%}
+{%- if _dt_found -%}
+{%- assign _dt_picked = _dt_picked | push: _dt_found -%}
+{%- else -%}
+{%- assign _dt_error = "Darwin Core term not found: " | append: _dt_name -%}
+{%- assign _dt_errors = _dt_errors | push: _dt_error -%}
+{%- endif -%}
+{%- endfor -%}
+{%- elsif include.class -%}
+{%- assign _dt_statuses = include.status | default: "" | split: "|" -%}
+{%- assign _dt_matches = site.data.glossaries.dwc | where: "class", include.class -%}
+{%- for t in _dt_matches -%}
+{%- if t.paleoStatus == nil or t.retired -%}{%- continue -%}{%- endif -%}
+{%- if t.term == t.class -%}{%- assign _dt_class = t -%}{%- continue -%}{%- endif -%}
+{%- if include.guidance == "yes" and t.paleoUsage == "" -%}{%- continue -%}{%- endif -%}
+{%- if include.status -%}
+{%- unless _dt_statuses contains t.paleoStatus -%}{%- continue -%}{%- endunless -%}
+{%- elsif t.paleoStatus == "not applicable" -%}
+{%- continue -%}
+{%- endif -%}
+{%- assign _dt_picked = _dt_picked | push: t -%}
+{%- endfor -%}
+{%- if _dt_matches.size == 0 -%}
+{%- assign _dt_error = "Darwin Core class not found: " | append: include.class -%}
+{%- assign _dt_errors = _dt_errors | push: _dt_error -%}
+{%- elsif _dt_picked.size == 0 -%}
+{%- assign _dt_error = "No terms to show for Darwin Core class: " | append: include.class -%}
+{%- assign _dt_errors = _dt_errors | push: _dt_error -%}
+{%- endif -%}
+{%- else -%}
+{%- assign _dt_errors = _dt_errors | push: "The dwc_terms include needs terms or a class" -%}
+{%- endif -%}
+<div class="dwc-guide">
+{%- for e in _dt_errors -%}<p class="notice--danger">{{ e | escape }}</p>{%- endfor -%}
+{%- if include.terms and _dt_picked.size > 0 -%}
+{%- assign _dt_first = _dt_picked | first -%}
+<div class="dwc-guide__summary"><h3 id="dwc-terms-{{ _dt_first.term | slugify }}">Relevant DwC terms</h3>{%- if _dt_picked.size > 1 -%}<button type="button" class="dwc-guide__button dwc-guide__toggle-list" hidden>Expand all terms</button>{%- endif -%}</div>
+{%- elsif include.class and _dt_matches.size > 0 -%}
+<div class="dwc-guide__summary"><h3 id="dwc-{{ include.class | slugify }}-class">DwC {% if include.class == "Record-level" -%}record-level terms{%- else -%}{{ include.class }} class{%- endif -%}</h3>{%- if _dt_picked.size > 1 -%}<button type="button" class="dwc-guide__button dwc-guide__toggle-list" hidden>Expand all terms</button>{%- endif -%}</div>
+{%- endif -%}
+{%- if include.class and include.terms == nil and include.intro != "no" -%}
+<div class="dwc-guide__intro">
+{% include dwc_class_intro class=include.class entry=_dt_class %}
+</div>
+{%- endif -%}
+{%- for t in _dt_picked -%}
+{%- assign _dt_link = "yes" -%}
+{%- if t.paleoStatus == nil or _dt_hidden contains t.class or t.term == t.class -%}{%- assign _dt_link = "no" -%}{%- endif -%}
+{% include dwc_term_entry term=t guide_link=_dt_link %}
+{%- endfor -%}
+</div>

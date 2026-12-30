@@ -1,0 +1,21 @@
+{%- comment -%}
+Describes a Darwin Core class in prose: the TDWG definition and notes, then the paleo usage.
+Shared by dwc_guide and dwc_terms. Parameters:
+- class: the name of the class
+- entry: the entry for the class in _data/glossaries/dwc.yml. Record-level has none
+Usage:
+{% include dwc_class_intro class=c entry=_dg_class %}
+{%- endcomment -%}
+{%- assign _dci = include.entry -%}
+{%- if _dci -%}
+{%- assign _dci_def = _dci.definition | strip -%}
+{%- assign _dci_end = _dci_def | slice: -1 -%}
+{%- if _dci_end == "." -%}
+{%- assign _dci_length = _dci_def | size | minus: 1 -%}
+{%- assign _dci_def = _dci_def | slice: 0, _dci_length -%}
+{%- endif -%}
+<p>Defined by <a class="external" href="{{ _dci.url }}">TDWG</a> as “{{ _dci_def | escape }}{%- if _dci.comments == "" -%}.”{%- else -%},” with the following notes: “{{ _dci.comments | replace: "( | )", "( \| )" | markdownify | remove: "<p>" | remove: "</p>" | strip }}”{%- endif -%}</p>
+{%- if _dci.paleoUsage != "" -%}{{ _dci.paleoUsage | prepend: "**Paleo usage:** " | markdownify }}{%- endif -%}
+{%- elsif include.class == "Record-level" -%}
+<p>Terms that describe the record as a whole. TDWG doesn’t assign them to a class.</p>
+{%- endif -%}

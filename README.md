@@ -151,6 +151,26 @@ Include a resource card to highlight a single resource defined in the [_data/res
 {% include resource_card filename='pearson-2022.yml' %}
 ```
 
+Include Darwin Core terms in the same format as the [implementation guide](collections/_how-to-guides/use-darwin-core.md). List terms by name, separated by `|`, to show them in that order. The list starts with the level 3 heading "Relevant DwC terms":
+
+```
+{% include dwc_terms terms='decimalLatitude|decimalLongitude|geodeticDatum' %}
+```
+
+Or show the terms in a class, with a level 3 heading and a description of the class:
+
+```
+{% include dwc_terms class='GeologicalContext' %}
+```
+
+Narrow a class with any of these parameters:
+
+- `status` shows terms with one or more paleo statuses, for example, `status='recommended|use if applicable'`. Without it, terms that are "not applicable" are left out.
+- `guidance='yes'` shows only terms with paleo-specific guidance.
+- `intro='no'` leaves out the description of the class.
+
+Terms come from [_data/glossaries/dwc.yml](_data/glossaries/dwc.yml). A name that doesn't match a term or class shows a warning on the page.
+
 ## How to create and reference external resources
 
 Information from external resources, like publications or websites, can also be included on the site. Resources are defined as YAML files in the `_data/resources` directory. Two templates for defining resources are available in the `templates/data` folder:

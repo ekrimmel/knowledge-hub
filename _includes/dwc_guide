@@ -8,8 +8,8 @@ paleoStatus "not applicable", the guide leaves out the class and all of its term
 examples show only if a term has no paleo examples.
 Every term shows its paleo status. Terms with paleoUsage text also show a "paleo-specific
 guidance" badge, which is not stored in the data. Styled to match the
-Darwin Core Quick Reference Guide. The bar in "( | )" is escaped because kramdown reads
-it as a table. Usage:
+Darwin Core Quick Reference Guide. dwc_term_entry and dwc_class_intro hold the parts
+shared with dwc_terms, which shows selected terms on other pages. Usage:
 {% include dwc_guide %}
 {%- endcomment -%}
 {%- assign _dg_classes = "" | split: "" -%}
@@ -48,39 +48,12 @@ it as a table. Usage:
 <details class="dwc-guide__class" data-class="{{ c }}">
 <summary><h3 id="{{ c | slugify }}">{{ c }}</h3><span class="dwc-guide__total">{%- if _dg_total == 0 -%}class only{%- else -%}{{ _dg_total }} term{%- if _dg_total != 1 -%}s{%- endif -%}, {{ _dg_guided }} with paleo-specific guidance{%- endif -%}</span></summary>
 <div class="dwc-guide__intro">
-{%- if _dg_class -%}
-{%- assign _dg_def = _dg_class.definition | strip -%}
-{%- assign _dg_end = _dg_def | slice: -1 -%}
-{%- if _dg_end == "." -%}
-{%- assign _dg_length = _dg_def | size | minus: 1 -%}
-{%- assign _dg_def = _dg_def | slice: 0, _dg_length -%}
-{%- endif -%}
-<p>Defined by <a class="external" href="{{ _dg_class.url }}">TDWG</a> as “{{ _dg_def | escape }}{%- if _dg_class.comments == "" -%}.”{%- else -%},” with the following notes: “{{ _dg_class.comments | replace: "( | )", "( \| )" | markdownify | remove: "<p>" | remove: "</p>" | strip }}”{%- endif -%}</p>
-{%- if _dg_class.paleoUsage != "" -%}{{ _dg_class.paleoUsage | prepend: "**Paleo usage:** " | markdownify }}{%- endif -%}
-{%- elsif c == "Record-level" -%}
-<p>Terms that describe the record as a whole. TDWG doesn’t assign them to a class.</p>
-{%- endif -%}
+{% include dwc_class_intro class=c entry=_dg_class %}
 {%- if _dg_total > 1 -%}<p><button type="button" class="dwc-guide__button dwc-guide__toggle-terms">Expand all terms</button></p>{%- endif -%}
 </div>
 {%- for t in _dg_terms -%}
 {%- if t.paleoStatus == nil or t.retired or t.term == c -%}{%- continue -%}{%- endif -%}
-{%- assign _dg_prefix = t.namespace -%}
-{%- if t.url contains "purl.org/dc/terms/" -%}{%- assign _dg_prefix = "dcterms" -%}{%- endif -%}
-{%- assign _dg_status = t.paleoStatus -%}
-<details class="dwc-guide__term" id="{{ _dg_prefix }}-{{ t.term }}" data-class="{{ t.class }}" data-status="{{ _dg_status }}"{%- if t.paleoUsage != "" %} data-guidance="yes"{%- endif -%}>
-<summary><span class="dwc-guide__name">{{ t.term }}</span>{%- if t.namespace contains "iri" -%}<span class="dwc-guide__badge">IRI version</span>{%- endif -%}<span class="dwc-guide__badge dwc-guide__badge--{{ _dg_status | slugify }}">{% include vocab_label vocab='paleo-status' term=_dg_status %}</span>{%- if t.paleoUsage != "" -%}<span class="dwc-guide__badge dwc-guide__badge--guidance">paleo-specific guidance</span>{%- endif -%}</summary>
-<table class="tdwg"><tbody>
-<tr><th scope="row">Identifier</th><td><a class="external" href="{{ t.url }}">{{ _dg_prefix }}:{{ t.term }}</a></td></tr>
-<tr><th scope="row">Definition</th><td>{{ t.definition | escape }}</td></tr>
-{%- if t.comments != "" -%}<tr><th scope="row">Notes</th><td>{{ t.comments | replace: "( | )", "( \| )" | markdownify }}</td></tr>{%- endif -%}
-{%- if t.paleoUsage != "" -%}<tr class="paleo"><th scope="row">Paleo usage</th><td>{{ t.paleoUsage | markdownify }}</td></tr>{%- endif -%}
-{%- if t.paleoExamples.size > 0 -%}<tr class="paleo"><th scope="row">Paleo examples</th><td><ul class="examples">{%- for e in t.paleoExamples -%}<li>{{ e | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>{%- endfor -%}</ul></td></tr>{%- endif -%}
-{%- if t.examples != "" and t.paleoExamples.size == 0 -%}
-{%- assign _dg_examples = t.examples | replace: ";  `", "; `" | replace: " ;`", "; `" | split: "; `" -%}
-<tr><th scope="row">Examples</th><td><ul class="examples">{%- for e in _dg_examples -%}{%- assign _dg_e = e -%}{%- unless forloop.first -%}{%- assign _dg_e = e | prepend: "`" -%}{%- endunless -%}<li>{{ _dg_e | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>{%- endfor -%}</ul></td></tr>
-{%- endif -%}
-</tbody></table>
-</details>
+{% include dwc_term_entry term=t anchor='yes' %}
 {%- endfor -%}
 </details>
 {%- endfor -%}

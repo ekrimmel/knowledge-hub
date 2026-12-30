@@ -196,3 +196,20 @@ $(document).ready(function() {
     kh.toggleFacetsFromURL();
 
 });
+
+// Expand or collapse every term in a list made with the dwc_terms include
+document.addEventListener("DOMContentLoaded", function() {
+    document.querySelectorAll(".dwc-guide__toggle-list").forEach(function(button) {
+        const list = button.closest(".dwc-guide");
+        const terms = Array.from(list.querySelectorAll(".dwc-guide__term"));
+        const anyClosed = () => terms.some((term) => !term.open);
+        const update = () => { button.textContent = (anyClosed() ? "Expand" : "Collapse") + " all terms"; };
+        button.addEventListener("click", function() {
+            const open = anyClosed();
+            terms.forEach((term) => { term.open = open; });
+        });
+        list.addEventListener("toggle", update, true);
+        button.hidden = false;
+        update();
+    });
+});
