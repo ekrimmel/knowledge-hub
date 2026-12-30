@@ -376,7 +376,11 @@ def add_tooltips(path, glossary=None, exclude=(".github", "README.md", "vendor")
 
 
 # Fields in _data/glossaries/dwc.yml that people write by hand
-PALEO_FIELDS = {"paleoStatus": "", "paleoUsage": "", "paleoExamples": []}
+PALEO_FIELDS = {
+    "paleoStatus": "not yet reviewed",
+    "paleoUsage": "",
+    "paleoExamples": [],
+}
 
 # Namespaces included in the Darwin Core implementation guide by default. Other
 # terms join the guide if someone adds a paleoStatus to them in dwc.yml.
@@ -395,17 +399,17 @@ DWC_HEADER = """\
 # scripts/precommit.py rebuilds this file from the TDWG term list. It overwrites every
 # field except these three, which are written by hand:
 #
-#   paleoStatus    a term from _data/vocabularies/paleo-status.yml; blank if the term has
-#                  not been reviewed for paleo yet
-#   paleoUsage     how to interpret the term for paleo data (Markdown). Required if
-#                  paleoStatus is "recommended with paleo-specific guidance" or "use another
-#                  term"; otherwise leave it blank
+#   paleoStatus    a term from _data/vocabularies/paleo-status.yml. Never blank; new terms
+#                  from TDWG start as "not yet reviewed"
+#   paleoUsage     how to interpret the term for paleo data (Markdown). Terms with this
+#                  text are tagged "paleo-specific guidance" on the site. Required if
+#                  paleoStatus is "use another term"; otherwise optional
 #   paleoExamples  a list of example values for paleo data (Markdown)
 #
 # Terms that have a paleoStatus field appear in the implementation guide on
-# how-to-guides/use-darwin-core, even if the field is blank. To add another term to the
-# guide, such as a dwciri term, add the three fields to it. To leave a class and all of
-# its terms out of the guide, set paleoStatus on the class itself to "not applicable".
+# how-to-guides/use-darwin-core. To add another term to the guide, such as a dwciri term,
+# add the three fields to it. To leave a class and all of its terms out of the guide, set
+# paleoStatus on the class itself to "not applicable".
 # Comments added below this line are lost when the file is rebuilt.
 
 """
@@ -530,15 +534,15 @@ def add_dwc_terms(session):
         for key, default in PALEO_FIELDS.items():
             if key in old:
                 # Copy so that YAML writes shared lists in full, not as aliases
-                entry[key] = copy.copy(old[key])
+                entry[key] = copy.copy(old[key] or default)
             elif namespace in GUIDE_NAMESPACES and entry["url"] not in GUIDE_EXCLUDED:
-                entry[key] = type(default)()
+                entry[key] = copy.copy(default)
         dwc_terms.append(entry)
         positions[entry["url"]] = order[row["term_iri"]]
 
     # Keep terms that TDWG no longer recommends if they have paleo guidance
     for old in existing.values():
-        if any(old.get(key) for key in PALEO_FIELDS):
+        if any(old.get(k) and old[k] != v for k, v in PALEO_FIELDS.items()):
             name = f"{old['namespace']}:{old['term']}"
             print(f" {name} is no longer recommended by TDWG. Please review")
             old["retired"] = True

@@ -1,12 +1,13 @@
 {%- comment -%}
-Darwin Core implementation guide for paleo data: a text search, filters for class and
-paleo status, then one expandable section per class. Each section describes the class in
+Darwin Core implementation guide for paleo data: a text search, filters for paleo status,
+paleo-specific guidance, and class, then one expandable section per class. Each section describes the class in
 prose, followed by one expandable entry per term. Lists every term in
-_data/glossaries/dwc.yml that has a paleoStatus field, even if the field is blank.
+_data/glossaries/dwc.yml that has a paleoStatus field.
 Classes and terms appear in the order of that file, which follows TDWG. If a class has
 paleoStatus "not applicable", the guide leaves out the class and all of its terms. TDWG
 examples show only if a term has no paleo examples.
-Terms without a paleoStatus value show as "not yet reviewed". Styled to match the
+Every term shows its paleo status. Terms with paleoUsage text also show a "paleo-specific
+guidance" badge, which is not stored in the data. Styled to match the
 Darwin Core Quick Reference Guide. The bar in "( | )" is escaped because kramdown reads
 it as a table. Usage:
 {% include dwc_guide %}
@@ -26,7 +27,8 @@ it as a table. Usage:
 <div class="tro-filters__group"><label class="tro-filters__label" for="dwc-guide-search">Search terms, definitions, and paleo guidance</label><input type="search" id="dwc-guide-search" class="dwc-guide__search"></div>
 <div class="tro-filters__group" role="group" aria-label="Paleo status"><span class="tro-filters__label">Paleo status</span>
 {%- for s in site.data.vocabularies["paleo-status"] -%}<button type="button" class="tro-filter" data-group="status" data-value="{{ s.term }}" aria-pressed="false">{{ s.label }}</button>{%- endfor -%}
-<button type="button" class="tro-filter" data-group="status" data-value="none" aria-pressed="false">not yet reviewed</button></div>
+</div>
+<div class="tro-filters__group" role="group" aria-label="Guidance"><span class="tro-filters__label">Guidance</span><button type="button" class="tro-filter" data-group="guidance" data-value="yes" aria-pressed="false">has paleo-specific guidance</button></div>
 <div class="tro-filters__group" role="group" aria-label="Class"><span class="tro-filters__label">Class</span>
 {%- for c in _dg_classes -%}<button type="button" class="tro-filter" data-group="class" data-value="{{ c }}" aria-pressed="false">{{ c }}</button>{%- endfor -%}
 </div>
@@ -65,9 +67,8 @@ it as a table. Usage:
 {%- assign _dg_prefix = t.namespace -%}
 {%- if t.url contains "purl.org/dc/terms/" -%}{%- assign _dg_prefix = "dcterms" -%}{%- endif -%}
 {%- assign _dg_status = t.paleoStatus -%}
-{%- if _dg_status == "" -%}{%- assign _dg_status = "none" -%}{%- endif -%}
-<details class="dwc-guide__term" id="{{ _dg_prefix }}-{{ t.term }}" data-class="{{ t.class }}" data-status="{{ _dg_status }}">
-<summary><span class="dwc-guide__name">{{ t.term }}</span>{%- if t.namespace contains "iri" -%}<span class="dwc-guide__badge">IRI version</span>{%- endif -%}<span class="dwc-guide__badge dwc-guide__badge--{{ _dg_status | slugify }}">{%- if _dg_status == "none" -%}not yet reviewed{%- else -%}{% include vocab_label vocab='paleo-status' term=_dg_status %}{%- endif -%}</span></summary>
+<details class="dwc-guide__term" id="{{ _dg_prefix }}-{{ t.term }}" data-class="{{ t.class }}" data-status="{{ _dg_status }}"{%- if t.paleoUsage != "" %} data-guidance="yes"{%- endif -%}>
+<summary><span class="dwc-guide__name">{{ t.term }}</span>{%- if t.namespace contains "iri" -%}<span class="dwc-guide__badge">IRI version</span>{%- endif -%}<span class="dwc-guide__badge dwc-guide__badge--{{ _dg_status | slugify }}">{% include vocab_label vocab='paleo-status' term=_dg_status %}</span>{%- if t.paleoUsage != "" -%}<span class="dwc-guide__badge dwc-guide__badge--guidance">paleo-specific guidance</span>{%- endif -%}</summary>
 <table class="tdwg"><tbody>
 <tr><th scope="row">Identifier</th><td><a class="external" href="{{ t.url }}">{{ _dg_prefix }}:{{ t.term }}</a></td></tr>
 <tr><th scope="row">Definition</th><td>{{ t.definition | escape }}</td></tr>
@@ -101,7 +102,7 @@ it as a table. Usage:
       text: el.querySelector("summary").textContent.toLowerCase() + " " + el.querySelector(".dwc-guide__intro").textContent.toLowerCase(),
       toggle: el.querySelector(".dwc-guide__toggle-terms"),
       terms: all(".dwc-guide__term", el).map(function (t) {
-        return { el: t, status: t.getAttribute("data-status"), text: t.textContent.toLowerCase() };
+        return { el: t, status: t.getAttribute("data-status"), guidance: t.hasAttribute("data-guidance"), text: t.textContent.toLowerCase() };
       })
     };
   });
@@ -124,20 +125,20 @@ it as a table. Usage:
   // Hide terms that don't match, then classes with nothing to show. Open the classes
   // that match so their terms are visible.
   function apply() {
-    var selected = { class: [], status: [] }, shown = 0, query = search.value.trim().toLowerCase();
+    var selected = { class: [], status: [], guidance: [] }, shown = 0, query = search.value.trim().toLowerCase();
     buttons.forEach(function (b) {
       if (b.getAttribute("aria-pressed") === "true") selected[b.getAttribute("data-group")].push(b.getAttribute("data-value"));
     });
-    var active = query || selected.class.length || selected.status.length;
+    var active = query || selected.class.length || selected.status.length || selected.guidance.length;
     classes.forEach(function (c) {
       var inClass = !selected.class.length || selected.class.indexOf(c.name) > -1;
       var visible = 0;
       c.terms.forEach(function (t) {
-        var ok = inClass && (!selected.status.length || selected.status.indexOf(t.status) > -1) && (!query || t.text.indexOf(query) > -1);
+        var ok = inClass && (!selected.status.length || selected.status.indexOf(t.status) > -1) && (!selected.guidance.length || t.guidance) && (!query || t.text.indexOf(query) > -1);
         t.el.hidden = !ok;
         if (ok) visible++;
       });
-      var introMatches = inClass && !selected.status.length && (!query || c.text.indexOf(query) > -1);
+      var introMatches = inClass && !selected.status.length && !selected.guidance.length && (!query || c.text.indexOf(query) > -1);
       c.el.hidden = !(visible || introMatches);
       c.el.open = !!active && !c.el.hidden;
       shown += visible;

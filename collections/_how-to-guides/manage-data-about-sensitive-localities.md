@@ -20,7 +20,7 @@ If coordinates need to be shared with less precision than the data available
 - Remove any other descriptive locality information that would compromise the more specific location
 
 If any locality data is restricted, data providers using Darwin Core should follow the instructions below for each Darwin Core term:
-- `informationWithheld` - Explanation of restriction can be included here. Examples: "More data may be available" or "Locality description is available to researchers upon request."
+- `informationWithheld` - Explanation of restriction can be included here. Examples: "More data may be available" or "Locality description is available to researchers upon request; see resource metadata."
 - `dataGeneralizations` - Essential term to include if an institution does not serve the most specific decimal latitude/longitude available for a specimen. Example: "Latitude and longitude reported at maximum precision of 0.1 degrees."
 
 {% include resource_list topics='sensitive locality' %}

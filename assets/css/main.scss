@@ -123,9 +123,11 @@ div.archive__item-excerpt { margin: 0 5%; }
 .dwc-guide__name { font-weight: bold; overflow-wrap: anywhere; margin-right: auto; }
 .dwc-guide__badge { font-size: 0.75em; padding: 0.2em 0.6em; border: 1px solid transparent; border-radius: 6px; color: #414548; background: #fff; }
 .dwc-guide__badge--recommended { background: #e3f1e5; border-color: #6fa678; }
-.dwc-guide__badge--recommended-with-paleo-specific-guidance { background: #fdf1d3; border-color: #c9a23c; }
+.dwc-guide__badge--use-if-applicable { background: #e2edf8; border-color: #6f96bf; }
 .dwc-guide__badge--use-another-term { background: #f9e3dc; border-color: #c98a76; }
 .dwc-guide__badge--not-applicable { background: #eceeef; border-color: #9aa2a8; }
+.dwc-guide__badge--not-yet-reviewed { border-color: #9aa2a8; border-style: dashed; }
+.dwc-guide__badge--guidance { background: #fdf1d3; border-color: #c9a23c; }
 
 // Left navigation bar
 ul.nav__items a { display: inline-block; padding: 0; margin: 0; }
