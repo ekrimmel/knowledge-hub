@@ -5,7 +5,7 @@ creators: Catalogue of Life
 publication_date:
 access_url: https://www.catalogueoflife.org
 access_date:
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-28
 resource_type: taxonomic resource
 license: CC BY 4.0
 citation: COL XR
@@ -23,7 +23,7 @@ knownGaps: "Most fossil species absent where no source checklist covers the grou
 sourceCategory: ["aggregator"]
 authoritativeFor: ["identifiers"]
 externalIDs:
-  wikidata: "Q38840"
+  wikidata: ""
   globalNames: 13
   re3data: ""
   fairsharing: ""

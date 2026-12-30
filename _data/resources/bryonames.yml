@@ -1,18 +1,18 @@
-doi:
+doi: https://doi.org/10.48580/d8zmp
 title: The Bryophyte Nomenclator
-annotation: Comprehensive classification for bryophyte names. Includes hornworts, liverworts, and mosses. Focus is on modern taxa.
-creators:
+annotation: Comprehensive classification for bryophyte names. Includes hornworts, liverworts, and mosses, both modern and fossil.
+creators: J.C. Brinda (ed), J.J. Atwood (ed)
 publication_date:
 access_url: https://www.bryonames.org/
 access_date:
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-28
 resource_type: taxonomic resource
-license:
+license: CC BY
 citation: The Bryophyte Nomenclator
 topics: [taxonomy]
-datasetStatus: ""
+datasetStatus: "active"
 accessibility: "public"
-datasetScope: ["modern"]
+datasetScope: ["fossil", "modern"]
 datasetIdentifiers: ""
 idPattern: ""
 idExample: ""
@@ -20,8 +20,8 @@ idResolver: ""
 persistentIDs: ""
 taxonomicCoverage: ["Plantae"]
 knownGaps: "Bryophytes only."
-sourceCategory: ["nomenclator"]
-authoritativeFor: ["nomenclature"]
+sourceCategory: ["nomenclator", "curated authority"]
+authoritativeFor: ["nomenclature", "status", "classification"]
 externalIDs:
   wikidata: ""
   globalNames:
@@ -31,9 +31,11 @@ distributions:
   - format: "website"
     accessPoint: "https://www.bryonames.org/"
     notes: ""
-publishedIn: []
-aggregatedIn: []
+publishedIn:
+  - resource: "checklistbank"
+    url: "https://www.checklistbank.org/dataset/170394"
+aggregatedIn: ["col", "colxr"]
 partOf: []
-host: []
+host: ["missouri-botanical-garden"]
 maintainers: []
 primaryContact: ""

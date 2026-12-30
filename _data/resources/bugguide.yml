@@ -1,26 +1,26 @@
 doi:
 title: BugGuide
 annotation: Can be useful for insects, though the focus is on modern species.
-creators:
+creators: Iowa State University
 publication_date:
 access_url: https://bugguide.net/node/view/15740
 access_date:
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-28
 resource_type: taxonomic resource
-license:
+license: "Contributors own the content they submit; all other content copyright Iowa State University"
 citation: BugGuide
 topics: [taxonomy]
-datasetStatus: ""
+datasetStatus: "active"
 accessibility: "public"
 datasetScope: ["modern"]
-datasetIdentifiers: ""
-idPattern: ""
-idExample: ""
-idResolver: ""
+datasetIdentifiers: "BugGuide node ID (integer)"
+idPattern: "https://bugguide.net/node/view/{id}"
+idExample: "https://bugguide.net/node/view/7646"
+idResolver: "https://bugguide.net/node/view/{id}"
 persistentIDs: ""
 taxonomicCoverage: ["Arthropoda"]
-knownGaps: ""
-sourceCategory: ["curated authority"]
+knownGaps: "United States and Canada only."
+sourceCategory: [aggregator]
 authoritativeFor: []
 externalIDs:
   wikidata: ""
@@ -34,6 +34,6 @@ distributions:
 publishedIn: []
 aggregatedIn: []
 partOf: []
-host: []
+host: ["iowa-state-university"]
 maintainers: []
 primaryContact: ""
