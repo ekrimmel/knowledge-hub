@@ -30,7 +30,7 @@
         </button>
         {% endif %}
         {% if site.repository %}
-          <a href="https://github.com/{{ site.repository }}" title="Contribute to this project on GitHub"><img class="mhicon" src="{{ '/assets/images/ri--github-fill.png' | relative_url }}" alt="GitHub icon with a white, waving cartoon cat inside a black circle"></a>
+          <a class="masthead__github" href="https://github.com/{{ site.repository }}" title="Contribute to this project on GitHub"><img class="mhicon" src="{{ '/assets/images/ri--github-fill.png' | relative_url }}" alt="GitHub icon with a white, waving cartoon cat inside a black circle"></a>
         {% endif %}
         <button class="greedy-nav__toggle hidden" type="button">
           <span class="visually-hidden">{{ site.data.ui-text[site.locale].menu_label | default: "Toggle menu" }}</span>

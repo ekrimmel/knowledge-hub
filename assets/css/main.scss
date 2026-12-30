@@ -14,10 +14,21 @@ search: false
   }
 }
 
+// Section colors. The section_class include sets the class from the page URL. Each color has
+// at least 4.5:1 contrast with white and with its tint. The section graphics
+// (assets/images/splash-*.svg) use the same colors
+:root { --section: #5b5c67; --section-tint: #eeeef0; }
+.section-community { --section: #a3335a; --section-tint: #f4e7eb; }
+.section-focal-areas { --section: #663695; --section-tint: #ede7f2; }
+.section-explanations { --section: #1f5f99; --section-tint: #e4ecf3; }
+.section-how-to-guides { --section: #2f6b3c; --section-tint: #e6ede8; }
+.section-tutorials { --section: #8a5a00; --section-tint: #f1ebe0; }
+
+// Invert lightness for dark mode. Rotating the hue keeps colors close to the originals
 @media (prefers-color-scheme: dark) {
-   :root { filter: invert(100%); }
-   div.page__hero--overlay, div.archive__item-teaser { filter: invert(100%); }
-   img:not([src*=".svg"]), video { filter: invert(100%); }
+   :root { filter: invert(100%) hue-rotate(180deg); }
+   div.page__hero--overlay { filter: invert(100%) hue-rotate(180deg); }
+   img:not([src*=".svg"]), video { filter: invert(100%) hue-rotate(180deg); }
    img.icon, img.mhicon { filter: invert(0); }
 }
 
@@ -26,6 +37,7 @@ search: false
   h1 { font-size: 2em; }
   h2 { font-size: 1.5em; }
   h3, h4, h5, h6 { font-size: 1em; }
+  div.section-title a { background: none !important; color: #000 !important; padding: 0 !important; }
   a[href]:after { content: none !important; }
   .notice, .notice--primary, .notice--info, .notice--warning, .notice--danger, .notice--success {
     background-color: #fff; 
@@ -44,6 +56,17 @@ pre, table { font-size: 0.9rem; }
 .page__content dd { font-size: 0.9rem; }
 .page__meta_elem { font-size: 0.9rem; text-indent: -2em; padding-left: 3em; padding-top: 0.75em; }
 #site-nav { font-size: 1.5em; }
+
+// Headings. Level 2 has a line in the section color; level 3 is smaller and gray
+.page__content h2:not(.nav__title, .archive__item-title) { font-size: 1.4em; padding-bottom: 0.3em; border-bottom: 2px solid var(--section); }
+.page__content h3 { font-size: 1.1em; color: #4a4f54; }
+
+// Lines between the items on the right of the header
+.search__toggle, .greedy-nav a.masthead__github { position: relative; }
+.search__toggle::before, .greedy-nav a.masthead__github::before {
+  content: ""; position: absolute; left: -1rem; top: 50%; width: 1px; height: 1.5rem; background: #9ba1a6; transform: translateY(-50%);
+}
+@media (max-width: 48em) { .search__toggle::before { display: none; } } // the topic link moves into a menu here
 .site-logo img { max-height: 2.2em; }
 
 // Feature row and items
@@ -52,14 +75,18 @@ pre, table { font-size: 0.9rem; }
 .feature__wrapper a:hover { color: #000; text-decoration: none !important; }
 .feature__wrapper a:active { color: #000; text-decoration: none; }
 
-.feature__wrapper div:has(> a:hover) { background-color: #eee; border-color: #000; }
-.feature__item { border: 1px solid #eee; margin-bottom: 1em; }
+.feature__item { border: 1px solid #e2e4e5; border-top: 5px solid var(--section); border-radius: 4px; margin-bottom: 1em; }
+.feature__wrapper div:has(> a:hover) { background-color: var(--section-tint); border-color: var(--section); }
+// Icons are masks, so that they take the section color
+.feature__icon {
+  display: block; width: 30%; aspect-ratio: 1; margin: 10% auto 0; background: var(--section);
+  -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat;
+}
 
 a.archive__item-teaser { border: none; }
 a.archive__item-body { border: none; }
 h2.archive__item-title { text-align: center; }
 .search-content h2.archive__item-title { text-align: left; }
-div.archive__item-teaser img { width: 30%;  padding: 0; box-shadow: none !important; margin: 10% 35% 0 35%; }
 div.archive__item-excerpt { margin: 0 5%; }
 
 // Taxonomic resource cards
@@ -112,7 +139,7 @@ div.archive__item-excerpt { margin: 0 5%; }
 .dwc-guide__class { margin-bottom: 0.5rem; scroll-margin-top: 4em; }
 .dwc-guide__class[open] { margin-bottom: 2.5rem; }
 .dwc-guide__class > summary { background: #dfe5d8; border-bottom: 1px solid #b2b7ad; }
-.dwc-guide__class > summary h3 { font-size: 1.15rem; margin: 0 auto 0 0; padding: 0; border: 0; overflow-wrap: anywhere; }
+.dwc-guide__class > summary h3 { color: #000; font-size: 1.15rem; margin: 0 auto 0 0; padding: 0; border: 0; overflow-wrap: anywhere; }
 .dwc-guide__total { font-size: 0.8rem; color: #3d4144; }
 .dwc-guide__intro { padding: 1rem 0.5rem 0.25rem; }
 .dwc-guide__summary { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; margin: 2em 0 0.75rem; }
@@ -135,6 +162,11 @@ div.archive__item-excerpt { margin: 0 5%; }
 ul.nav__items a { display: inline-block; padding: 0; margin: 0; }
 ul.nav__items li { margin-top: 1rem; margin-bottom: 1rem; }
 ul.nav__items ul { padding-left: 0.5rem; }
+ul.nav__items a.active, ul.nav__items a.active-section { color: var(--section); font-weight: bold; }
+.nav__list ul.nav__items a.active { display: block; margin-left: -0.5rem; padding: 0.3rem 0.5rem 0.3rem calc(0.5rem - 4px); border-left: 4px solid var(--section); background: var(--section-tint); }
+.nav__list ul.nav__items > li > a.active { margin-left: 0; }
+ul.nav__items a.active .nav__sub-title, ul.nav__items a.active-section .nav__sub-title { color: inherit; border: none; }
+.sidebar { opacity: 1; } // the theme fades the sidebar, which lowers contrast
 
 div.sidebar li, .toc { font-size: 0.9rem; }
 .nav__sub-title { font-size: 0.9rem; padding: 0; margin: 0; }
@@ -206,12 +238,6 @@ a.external::after {
   margin-top: 0;
   padding-top: 0;
 }
-.notice--tip a {
-  color: rgb(56.7, 149.4, 56.7);
-}
-.notice--tip a:hover {
-  color: rgb(31.5, 83, 31.5);
-}
 blockquote.notice--tip {
   border-left-color: rgb(56.7, 149.4, 56.7);
 }
@@ -229,6 +255,7 @@ blockquote.notice--tip {
 // Notices
 .notice::before, .notice--primary::before, .notice--info::before, .notice--warning::before, .notice--danger::before, .notice--success::before, .notice--tip::before { 
   display: block; font-size: 1rem; font-weight: normal; margin-bottom: 0.5em;
+  background: left center / 1em 1em no-repeat;
 }
 .notice, .notice--primary, .notice--info, .notice--warning, .notice--danger, .notice--success, .notice--tip  { 
   font-size: 0.9rem !important; padding: 0.5em 1em 1em 1em; border-left: 2px solid #fff;
@@ -237,26 +264,37 @@ blockquote.notice--tip {
   font-size: inherit !important;
 }
 
+// Icons are from Font Awesome Free (CC BY 4.0), saved in the color of each notice
 .notice::before { content: " "; color: #464c4c; }
 .notice { border-color: #464c4c; }
 
-.notice--primary::before { content: "📁 RESOURCE"; color: #414548; }
+.notice--primary::before { content: "RESOURCE"; padding-left: 1.5em; background-image: url("../images/notice-primary.svg"); color: #414548; }
 .notice--primary { border-color: #414548; }
 
-.notice--info::before { content: "ⓘ INFO"; color: #245565; }
+.notice--info::before { content: "INFO"; padding-left: 1.5em; background-image: url("../images/notice-info.svg"); color: #245565; }
 .notice--info { border-color: #245565; }
 
-.notice--warning::before { content: "⚠️ WARNING"; color: #754b13; }
+.notice--warning::before { content: "WARNING"; padding-left: 1.5em; background-image: url("../images/notice-warning.svg"); color: #754b13; }
 .notice--warning { border-color: #754b13; }
 
-.notice--danger::before { content: "🔥 DANGER"; color: #82100c; }
+.notice--danger::before { content: "DANGER"; padding-left: 1.5em; background-image: url("../images/notice-danger.svg"); color: #82100c; }
 .notice--danger { border-color: #82100c; }
 
-.notice--success::before { content: "✅ SUCCESS"; color: #246953; }
+.notice--success::before { content: "SUCCESS"; padding-left: 1.5em; background-image: url("../images/notice-success.svg"); color: #246953; }
 .notice--success { border-color: #246953; }
 
-.notice--tip::before { content: "💡 TIP"; color: #246953; }
+.notice--tip::before { content: "TIP"; padding-left: 1.5em; background-image: url("../images/notice-tip.svg"); color: #246953; }
 .notice--tip { border-color: #246953; }
+
+// Links take the color of the notice label. The theme's link colors have less than 4.5:1
+// contrast with the backgrounds
+.page__content .notice a:not(.btn) { color: #464c4c; }
+.page__content .notice--primary a:not(.btn) { color: #414548; }
+.page__content .notice--info a:not(.btn) { color: #245565; }
+.page__content .notice--warning a:not(.btn) { color: #754b13; }
+.page__content .notice--danger a:not(.btn) { color: #82100c; }
+.page__content :is(.notice--success, .notice--tip) a:not(.btn) { color: #246953; }
+.page__content [class*="notice"] a:not(.btn):hover { text-decoration-thickness: 2px; }
 
 .notice code, .notice--primary code, .notice--info code, .notice--warning code, .notice--danger code, .notice--success code, .notice--tip code {
   font-size: inherit !important; background-color: #fff !important; border: 1px solid #ccc;
@@ -295,12 +333,14 @@ tr:hover { background-color: #eee; }
   position: absolute;
   top: 100%;
   left: 50%;
-  z-index: 1;
+  z-index: 15; // above the table of contents (10), below the header (20)
 }
 
 span.tooltip { border-bottom: 1px dotted #000; }
 
 .tooltip:hover .tooltiptext { visibility: visible; }
+// Center on the term where there is room on both sides, so long text stays on the screen
+@media (min-width: 64em) { .tooltip .tooltiptext { transform: translateX(-50%); } }
 
 // TDWG-style definitions, based on the Darwin Core Quick Reference Guide
 // (https://dwc.tdwg.org/terms/). Add class "paleo" to a row to mark guidance that does not
@@ -322,8 +362,9 @@ ul.examples li:first-child { padding-top: 0; }
 ul.examples li:last-child { padding-bottom: 0; border: none; }
 
 // Other
-div.section-title { font-size: 0.8em; text-decoration: underline; font-variant: small-caps; margin-bottom: 0.3em; }
-div.section-title a { color: #555; }
+div.section-title { font-size: 0.8em; margin-bottom: 0.6em; }
+div.section-title a { display: inline-block; padding: 0.15em 0.75em; border-radius: 4px; background: var(--section); color: #fff; font-weight: 600; text-decoration: none; }
+div.section-title a:hover { text-decoration: underline; }
 
 p.description { color: #6e7173; font-style: italic; }
 

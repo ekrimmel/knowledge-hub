@@ -1,0 +1,7 @@
+{%- comment -%}
+Outputs a class naming the section of the site that a URL belongs to, such as
+"section-tutorials". Colors for each section are set in assets/css/main.scss. Usage:
+{% include section_class url=page.url %}
+{%- endcomment -%}
+{%- assign _sc_parts = include.url | split: "/" -%}
+{{- _sc_parts[1] | remove: ".html" | prepend: "section-" -}}
