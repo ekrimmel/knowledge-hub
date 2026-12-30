@@ -5,7 +5,7 @@ creators: Flanders Marine Institute (VLIZ)
 publication_date:
 access_url: https://www.marinespecies.org
 access_date:
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-30
 resource_type: taxonomic resource
 license: CC BY 4.0
 citation: WoRMS
@@ -33,10 +33,10 @@ distributions:
     notes: "Default view hides non-marine and fossil taxa; switch the filters to show them."
   - format: "API"
     accessPoint: "https://www.marinespecies.org/rest/"
-    notes: "REST web service. Filters marine_only and extant_only exist and some client libraries default to true for both filters."
+    notes: "REST web service. The filters marine_only and extant_only both default to true, which hides non-marine and extinct taxa. Set both to false for fossil work."
   - format: "DwC-A"
     accessPoint: "https://www.gbif.org/dataset/2d59e5db-57ad-41ff-97d6-11f5fb264527"
-    notes: "Dataset DOI https://doi.org/10.14284/170. Full download by request (see Access)."
+    notes: "Dataset DOI https://doi.org/10.14284/170. Full download by request at https://www.marinespecies.org/usersrequest.php."
 publishedIn: []
 aggregatedIn: ["colxr"]
 partOf: []

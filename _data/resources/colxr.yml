@@ -1,11 +1,11 @@
 doi:
 title: Catalogue of Life eXtended Release (COL XR)
-annotation: "The Catalogue of Life (COL) publishes two releases. The Base Release assembles non-overlapping, expert-curated global checklists. The eXtended Release (XR, this resource) builds on it by adding names, authorships, references, vernacular names, and molecular identifiers (BINs, OTUs) from more than 60,000 overlapping checklists and digitized literature in ChecklistBank, and higher taxonomy in selected groups with gaps. The Base Release's global sources stay unmodified in XR. Both releases come out monthly; monthly changes accumulate into an annual version with long-term support. Aims for the most complete coverage of all known species, extant and extinct. The Global Biodiversity Information Facility (GBIF) uses COL XR as its taxonomic backbone for species occurrences."
+annotation: "The Catalogue of Life (COL) publishes two releases. The Base Release assembles non-overlapping, expert-curated global checklists. The eXtended Release (XR, this resource) builds on it by adding names, authorships, references, vernacular names, and molecular identifiers (BINs, OTUs) from more than 60,000 overlapping checklists and digitized literature in ChecklistBank, and higher taxonomy in selected groups with gaps. The Base Release's global sources stay unmodified in XR. Both releases come out monthly; monthly changes accumulate into an annual version with long-term support. Aims for the most complete coverage of all known species, extant and extinct. The Global Biodiversity Information Facility (GBIF) uses COL XR as its taxonomic backbone for species occurrences. Taxonomic name identifiers change when authorship is added, a name moves between accepted and synonym, or a synonym's accepted name changes."
 creators: Catalogue of Life
 publication_date:
 access_url: https://www.catalogueoflife.org
 access_date:
-last_modified_at: 2026-12-28
+last_modified_at: 2026-12-30
 resource_type: taxonomic resource
 license: CC BY 4.0
 citation: COL XR

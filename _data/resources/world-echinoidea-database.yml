@@ -1,11 +1,11 @@
-doi:
+doi: https://doi.org/10.14284/355
 title: World Echinoidea Database
-annotation: Expert-curated checklist of extant and fossil echinoids (sea urchins) from peer-reviewed literature, aggregated in WoRMS.
+annotation: Expert-curated checklist of extant and fossil echinoids (sea urchins) from peer-reviewed literature, aggregated in WoRMS. Shares its classification with WoRMS (Kroh & Smith 2010); version 3.0 added about 2,500 fossil names.
 creators: Flanders Marine Institute (VLIZ)
 publication_date:
 access_url: https://www.marinespecies.org/echinoidea
 access_date:
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-30
 resource_type: taxonomic resource
 license: CC BY 4.0
 citation: World Echinoidea Database
@@ -21,7 +21,7 @@ persistentIDs: "yes"
 taxonomicCoverage: ["Echinoidea"]
 knownGaps: "Coverage includes all extant genera and species and most valid fossil genera, but fossil species integration is in progress."
 sourceCategory: ["nomenclator", "curated authority"]
-authoritativeFor: ["status", "classification"]
+authoritativeFor: ["status", "classification", "nomenclature"]
 externalIDs:
   wikidata: ""
   globalNames:

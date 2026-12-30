@@ -1,11 +1,11 @@
 doi: https://doi.org/10.14284/305
 title: World Foraminifera Database
-annotation: A global checklist of Foraminifera (recent and fossil), compiled by taxonomic experts and based on peer-reviewed literature. Intended to promote nomenclatural stability and support taxonomic revisions. Excellent fossil coverage.
+annotation: A global checklist of Foraminifera (recent and fossil), compiled by taxonomic experts and based on peer-reviewed literature. Intended to promote nomenclatural stability and support taxonomic revisions. Excellent fossil coverage; as of October 2026, there are about 40,238 accepted fossil species and 8,971 recent species.
 creators: Hayward B.W., Le Coze F., Vachard D., Gross O.
 publication_date:
 access_url: https://www.marinespecies.org/foraminifera
 access_date:
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-30
 resource_type: taxonomic resource
 license: CC BY 4.0
 citation: World Foraminifera Database
@@ -21,7 +21,7 @@ persistentIDs: "yes"
 taxonomicCoverage: ["Foraminifera"]
 knownGaps: ""
 sourceCategory: ["nomenclator", "curated authority"]
-authoritativeFor: ["status", "classification"]
+authoritativeFor: ["status", "classification", "nomenclature"]
 externalIDs:
   wikidata: ""
   globalNames:

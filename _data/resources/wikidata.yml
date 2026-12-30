@@ -5,7 +5,7 @@ creators: Wikimedia Foundation
 publication_date:
 access_url: https://www.wikidata.org
 access_date:
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-30
 resource_type: taxonomic resource
 license: CC0
 citation: Wikidata
@@ -19,7 +19,7 @@ idExample: "http://www.wikidata.org/entity/Q25326"
 idResolver: "http://www.wikidata.org/entity/{id}"
 persistentIDs: "yes"
 taxonomicCoverage: ["all"]
-knownGaps: "Taxonomic content is imported from many sources and can carry conflicting or outdated placements."
+knownGaps: "Taxonomic content is imported from many sources and can carry conflicting or outdated placements. One name can also have several items; merged items redirect."
 sourceCategory: ["aggregator"]
 authoritativeFor: ["identifiers"]
 externalIDs:

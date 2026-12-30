@@ -1,11 +1,11 @@
-doi:
+doi: https://doi.org/10.14284/448
 title: MolluscaBase
-annotation: "Expert-curated register of all molluscs, marine, freshwater, terrestrial, and fossil, aggregated in WoRMS. MolluscaBase started in 2014 to cover what WoRMS lacked for molluscs, i.e. non-marine and fossil species. It shares the Aphia platform with WoRMS and supplies molluscan taxonomy to COL, GBIF, OBIS, iNaturalist, and SeaLifeBase. Fossil land and freshwater species are fairly complete; marine fossils are still being added. Extant and fossil taxa split at 10,000 years."
+annotation: "Expert-curated register of all molluscs, marine, freshwater, terrestrial, and fossil, aggregated in WoRMS. MolluscaBase started in 2014 to cover what WoRMS lacked for molluscs, i.e. non-marine and fossil species. It shares the Aphia platform with WoRMS and supplies molluscan taxonomy to COL, GBIF, OBIS, iNaturalist, and SeaLifeBase. Fossil land and freshwater species are fairly complete; marine fossils are still being added. As of October 2026, there are about 57,000 accepted fossil species and 170,000 fossil names. Extant and fossil taxa split at 10,000 years."
 creators: Flanders Marine Institute (VLIZ)
 publication_date:
 access_url: https://www.molluscabase.org
 access_date:
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-30
 resource_type: taxonomic resource
 license: CC BY 4.0
 citation: MolluscaBase
@@ -21,7 +21,7 @@ persistentIDs: "yes"
 taxonomicCoverage: ["Mollusca"]
 knownGaps: "Fossil ammonites not yet covered. Marine fossil coverage still expanding."
 sourceCategory: ["nomenclator", "curated authority"]
-authoritativeFor: ["status", "classification"]
+authoritativeFor: ["status", "classification", "nomenclature"]
 externalIDs:
   wikidata: "Q111787318"
   globalNames:

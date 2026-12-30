@@ -5,7 +5,7 @@ creators:
 publication_date:
 access_url: https://paleobiodb.org
 access_date:
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-30
 resource_type: taxonomic resource
 license: CC BY 4.0
 citation: PBDB
@@ -16,12 +16,12 @@ datasetScope: ["fossil"]
 datasetIdentifiers: "taxon number (integer); LSID"
 idPattern: "urn:lsid:paleobiodb.org:txn:{id}"
 idExample: "urn:lsid:paleobiodb.org:txn:52775"
-idResolver: "https://paleobiodb.org/classic/basicTaxonInfo?taxon_no={id}"
+idResolver: "https://paleobiodb.org/data1.2/taxa/single.json?id=var:{id}&show=attr,ref"
 persistentIDs: "yes"
 taxonomicCoverage: ["all", "ichnotaxa"]
 knownGaps: "Includes all taxonomic opinions entered; contributors don't verify sources."
 sourceCategory: ["aggregator"]
-authoritativeFor: ["status", "classification", "identifiers"]
+authoritativeFor: ["identifiers"]
 externalIDs:
   wikidata: "Q17073815"
   globalNames: 172
@@ -36,7 +36,7 @@ distributions:
     notes: "CSV, TSV, JSON, and RIS downloads."
   - format: "API"
     accessPoint: "https://paleobiodb.org/data1.2/"
-    notes: "Documentation at https://paleobiodb.org/data/"
+    notes: "Documentation at https://paleobiodb.org/data/. Note that a taxon_no identifies one exact name (spelling, combination, and rank). The txn: form and the classic taxon page show the currently accepted name instead, which may differ. Use var:{id} in the API to get the exact name."
   - format: "website"
     accessPoint: "https://www.gbif.org/dataset/bb5b30b4-827e-4d5e-a86a-825d65cb6583"
     notes: "Occurrences on GBIF."

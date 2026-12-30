@@ -5,7 +5,7 @@ creators: Phil Bock, Blanca Figuerola
 publication_date:
 access_url: https://www.marinespecies.org/aphia.php?p=taxdetails&id=146142
 access_date:
-last_modified_at: 2026-12-17
+last_modified_at: 2026-12-30
 resource_type: taxonomic resource
 license: CC BY 4.0
 citation: World List of Bryozoa
@@ -21,7 +21,7 @@ persistentIDs: "yes"
 taxonomicCoverage: ["Bryozoa"]
 knownGaps: ""
 sourceCategory: ["nomenclator", "curated authority"]
-authoritativeFor: ["status", "classification"]
+authoritativeFor: ["status", "classification", "nomenclature"]
 externalIDs:
   wikidata: ""
   globalNames:
